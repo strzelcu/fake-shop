@@ -26,7 +26,10 @@ export function storefrontView({ t, lang, look, count, filter, deals, visiblePro
     <a class="skip-link" href="#products">${escape(t.skip)}</a>
     <div class="utility-bar">
       <div class="shell utility-inner">
-        <span class="training">${icon('shield')}${escape(t.training)}</span>
+        <div class="training-info">
+          <span class="training">${icon('shield')}${escape(t.training)}</span>
+          <span class="ai-disclosure">${escape(t.aiDisclosure)}</span>
+        </div>
         <div class="utility-controls">
           <label class="look-control">
             ${icon('layers', 'look-icon')}<span>${escape(t.appearance)}</span>
@@ -134,8 +137,8 @@ function dismiss(t) {
   return `<button type="button" class="icon-button panel-close" data-action="close" aria-label="${escape(t.close)}">${icon('close')}</button>`;
 }
 
-function panelHeading(title, t) {
-  return `<div class="panel-heading"><h2 id="panel-title" tabindex="-1">${escape(title)}</h2>${dismiss(t)}</div>`;
+export function panelHeading(title, t, dismissible = true) {
+  return `<div class="panel-heading"><h2 id="panel-title" tabindex="-1">${escape(title)}</h2>${dismissible ? dismiss(t) : ''}</div>`;
 }
 
 export function productView(product, t, lang, money) {
@@ -179,16 +182,6 @@ export function cartView(items, subtotal, t, lang, money) {
   return `<div class="panel-body">${panelHeading(t.cartTitle, t)}${contents}</div>`;
 }
 
-export function checkoutView(total, t, money) {
-  return `<div class="panel-body">
-    ${panelHeading(t.checkoutTitle, t)}
-    <div class="checkout-note">${icon('card')}<p>${escape(t.checkoutDescription)}</p></div>
-    <div class="cart-total"><span>${escape(t.subtotal)}</span><strong>${escape(money(total))}</strong></div>
-    <button type="button" class="primary full" data-action="confirm">${escape(t.confirm)}${icon('arrowRight')}</button>
-    <button type="button" class="text-button checkout-back" data-action="cart">${icon('arrowLeft')}${escape(t.backToBag)}</button>
-  </div>`;
-}
-
 function warningSigns(t) {
   const signIcons = { price: 'tag', urgency: 'clock', seller: 'shield' };
   return `<ul class="sign-list">${Object.entries(t.signs).map(([key, { title, text }]) => `<li>
@@ -197,13 +190,14 @@ function warningSigns(t) {
   </li>`).join('')}</ul>`;
 }
 
-export function revealView(t) {
+export function revealView(t, amount) {
   return `<div class="reveal-body">
     ${dismiss(t)}
     <div class="reveal-banner"><h2 class="reveal-title" id="panel-title" tabindex="-1">${escape(store.revealTitle)}</h2></div>
     <div class="reveal-copy">
       <p class="reveal-intro">${escape(t.revealIntro)}</p>
-      <p>${escape(t.revealExplanation)}</p>
+      <p>${escape(interpolate(t.revealExplanation, { amount }))}</p>
+      <div class="reveal-ai">${icon('spark')}<p>${escape(t.aiLesson)}</p></div>
       <h3 class="sign-heading">${escape(t.revealHeading)}</h3>
       ${warningSigns(t)}
       <div class="reveal-actions">

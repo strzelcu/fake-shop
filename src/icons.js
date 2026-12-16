@@ -15,6 +15,8 @@ const shapes = {
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   tag: '<path d="M20 13.5 13.5 20a2 2 0 0 1-2.8 0L3 12.3V4h8.3l8.7 6.7a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="8" r=".8"/>',
   card: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18m-14 5h4"/>',
+  phone: '<rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M10 18h4"/>',
+  bank: '<path d="m3 8 9-5 9 5v2H3V8Zm1 12h16M6 10v7m6-7v7m6-7v7"/>',
   chip: '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M10 10h4v4h-4zM9 3v3m6-3v3M9 18v3m6-3v3M3 9h3m-3 6h3m12-6h3m-3 6h3"/>',
   aperture: '<circle cx="12" cy="12" r="9"/><path d="m8.6 3.7 6 10.4m4.7-7.9H7.4m13.6 6.7-6-10.4m.4 17.8-6-10.4m-4.7 7.9h11.9M3 11.1l6 10.4"/>',
   sound: '<path d="M3 10v4m4-8v12m5-15v18m5-15v12m4-8v4"/>',

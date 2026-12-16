@@ -6,11 +6,13 @@ import '@fontsource/barlow-condensed/latin-ext-700.css';
 import '@fontsource/barlow-condensed/latin-900.css';
 import '@fontsource/barlow-condensed/latin-ext-900.css';
 import './styles.css';
+import './checkout.css';
 import './looks.css';
-import { categories, content, looks, productById, products, store } from './config.js';
+import { categories, checkout, content, looks, productById, products, store } from './config.js';
+import { canContinueCheckout, checkoutAmounts, checkoutSteps, checkoutView } from './checkout-view.js';
 import { icon } from './icons.js';
 import {
-  cartView, catalogView, checkoutView, discount, escape, guideView, interpolate,
+  cartView, catalogView, discount, escape, guideView, interpolate,
   productView, revealView, searchResultsView, searchView, storefrontView,
 } from './views.js';
 
@@ -33,6 +35,7 @@ const state = {
   deals: false,
   filter: 'all',
   cart: new Map(),
+  checkout: null,
   panel: null,
 };
 
@@ -142,6 +145,7 @@ function changeQuantity(id, amount, action) {
   const next = quantity + amount;
   if (next > 0) state.cart.set(id, next);
   else state.cart.delete(id);
+  if (!state.cart.size) state.checkout = null;
   updateBag();
   renderPanel();
   const control = panel.querySelector(`[data-action="${action}"][data-value="${CSS.escape(id)}"]:not(:disabled)`);
@@ -160,37 +164,87 @@ function updateSearch(query) {
   panel.querySelector('#search-results').innerHTML = searchResultsView(matches, strings(), state.lang, money);
 }
 
-function renderPanel(product) {
+function renderPanel(detail) {
   const t = strings();
   panel.className = `shop-panel panel-${state.panel}`;
   const views = {
-    product: () => productView(product, t, state.lang, money),
+    product: () => productView(detail, t, state.lang, money),
     search: () => searchView(t),
     cart: () => cartView(cartItems(), subtotal(), t, state.lang, money),
-    checkout: () => checkoutView(subtotal(), t, money),
-    reveal: () => revealView(t),
+    checkout: () => checkoutView({
+      draft: state.checkout, items: cartItems(), subtotal: subtotal(),
+      shopName: state.look.name, t, lang: state.lang, money,
+    }),
+    reveal: () => revealView(t, money(detail)),
     guide: () => guideView(t),
   };
   panel.innerHTML = views[state.panel]();
   if (state.panel === 'search') updateSearch('');
 }
 
-function openPanel(type, product) {
+function openPanel(type, detail) {
   clearNotice();
   if (!panel.open) returnFocus = document.activeElement;
   state.panel = type;
-  renderPanel(product);
+  renderPanel(detail);
   if (!panel.open) panel.showModal();
   panel.scrollTop = 0;
   const initialFocus = panel.querySelector(type === 'search' ? '#product-search' : '#panel-title');
   initialFocus.focus({ preventScroll: true });
 }
 
-function confirmCheckout() {
-  if (state.panel !== 'checkout' || !state.cart.size) return;
-  state.cart.clear();
-  updateBag();
-  openPanel('reveal');
+function activeCheckout() {
+  return state.panel === 'checkout' ? state.checkout : null;
+}
+
+function startCheckout() {
+  if (!state.cart.size) return;
+  state.checkout ??= { step: 'delivery', profileLoaded: false, shipping: null, method: null, instrumentLoaded: false };
+  openPanel('checkout');
+}
+
+function refreshCheckout(focus) {
+  const scroll = panel.scrollTop;
+  renderPanel();
+  panel.scrollTop = scroll;
+  panel.querySelector(focus)?.focus({ preventScroll: true });
+}
+
+function nextCheckoutStep() {
+  const draft = activeCheckout();
+  if (!draft || !canContinueCheckout(draft)) return;
+  const next = checkoutSteps[checkoutSteps.indexOf(draft.step) + 1];
+  if (!next) return;
+  draft.step = next;
+  openPanel('checkout');
+}
+
+function previousCheckoutStep() {
+  const draft = activeCheckout();
+  if (!draft || draft.step === 'processing') return;
+  const previous = checkoutSteps[checkoutSteps.indexOf(draft.step) - 1];
+  if (!previous) {
+    openPanel('cart');
+    return;
+  }
+  draft.step = previous;
+  draft.instrumentLoaded = false;
+  openPanel('checkout');
+}
+
+function approveCheckout() {
+  const draft = activeCheckout();
+  if (draft?.step !== 'authorize' || !canContinueCheckout(draft) || !state.cart.size) return;
+  const { total } = checkoutAmounts(subtotal(), draft.shipping);
+  draft.step = 'processing';
+  openPanel('checkout');
+  setTimeout(() => {
+    if (activeCheckout() !== draft) return;
+    state.cart.clear();
+    state.checkout = null;
+    updateBag();
+    openPanel('reveal', total);
+  }, 750);
 }
 
 function navigate(deals, destination) {
@@ -227,10 +281,22 @@ const actions = {
   increase: (id) => changeQuantity(id, 1, 'increase'),
   decrease: (id) => changeQuantity(id, -1, 'decrease'),
   remove: (id) => changeQuantity(id, -(state.cart.get(id) ?? 0), 'remove'),
-  checkout: () => {
-    if (state.cart.size) openPanel('checkout');
+  checkout: startCheckout,
+  'checkout-next': nextCheckoutStep,
+  'checkout-back': previousCheckoutStep,
+  'checkout-profile': () => {
+    const draft = activeCheckout();
+    if (draft?.step !== 'delivery') return;
+    draft.profileLoaded = true;
+    refreshCheckout('#checkout-profile-title');
   },
-  confirm: confirmCheckout,
+  'checkout-instrument': () => {
+    const draft = activeCheckout();
+    if (draft?.step !== 'authorize') return;
+    draft.instrumentLoaded = true;
+    refreshCheckout('#instrument-title');
+  },
+  'checkout-approve': approveCheckout,
   close: () => panel.close(),
 };
 
@@ -250,16 +316,31 @@ panel.addEventListener('input', (event) => {
   if (event.target.id === 'product-search') updateSearch(event.target.value);
 });
 
+panel.addEventListener('change', (event) => {
+  const draft = activeCheckout();
+  if (!draft) return;
+  const { name, value } = event.target;
+  const isShipping = name === 'shipping' && draft.step === 'delivery' && Object.hasOwn(checkout.shippingFees, value);
+  const isMethod = name === 'method' && draft.step === 'payment' && Object.hasOwn(strings().checkoutFlow.methods, value);
+  if (!isShipping && !isMethod) return;
+  draft[name] = value;
+  refreshCheckout(`[name="${name}"]:checked`);
+});
+
 let pointerStartedOutside = false;
 panel.addEventListener('pointerdown', (event) => {
   pointerStartedOutside = event.target === panel;
 });
 panel.addEventListener('click', (event) => {
-  if (pointerStartedOutside && event.target === panel) panel.close();
+  if (pointerStartedOutside && event.target === panel && activeCheckout()?.step !== 'processing') panel.close();
   pointerStartedOutside = false;
+});
+panel.addEventListener('cancel', (event) => {
+  if (activeCheckout()?.step === 'processing') event.preventDefault();
 });
 panel.addEventListener('close', () => {
   state.panel = null;
+  state.checkout = null;
   returnFocus?.focus({ preventScroll: true });
 });
 

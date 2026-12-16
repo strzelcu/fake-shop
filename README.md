@@ -2,9 +2,9 @@
 
 [Live demo / Wersja online](https://strzelcu.github.io/fake-shop/)
 
-Fake Shop is a bilingual shopping-scam simulator. Pick a storefront and a language from the top bar, add any product to the bag, and select **Continue to checkout → Simulate payment**. Every storefront ends with the same **Scammed** reveal and a short explanation of the warning signs. The demo has no payment form, account, or submission endpoint.
+Fake Shop is a bilingual shopping-scam simulator. The storefront design, product images and copy were generated with AI in a few minutes. Add a product to your bag, choose a delivery option with the sample profile, and review your order. Then approve a demo card, mobile code or bank transfer payment to see **Scammed** and learn the warning signs. Checkout uses built-in test details and runs entirely in the browser.
 
-Fake Shop to dwujęzyczna symulacja oszustwa zakupowego. Wybierz wygląd sklepu i język na górnym pasku, dodaj dowolny produkt do koszyka i wybierz **Przejdź do zamówienia → Symuluj płatność**. We wszystkich sklepach zobaczysz ten sam ekran **Scammed** z wyjaśnieniem sygnałów ostrzegawczych. Symulacja nie zawiera formularza płatności ani rejestracji i nie wysyła danych.
+Fake Shop to dwujęzyczna symulacja oszustwa zakupowego. Wygląd sklepu, zdjęcia produktów i teksty powstały z pomocą AI w kilka minut. Dodaj produkt do koszyka, wybierz dostawę, korzystając z przykładowego profilu, i sprawdź zamówienie. Zatwierdź płatność testową kartą, kodem mobilnym lub przelewem, aby zobaczyć ekran **Scammed** i poznać sygnały ostrzegawcze. Zamówienie korzysta z gotowych danych testowych i przebiega w całości w przeglądarce.
 
 ## Run locally / Uruchomienie lokalne
 
@@ -31,6 +31,7 @@ Each push to `main` builds and deploys `dist/` to `/fake-shop/` through GitHub A
 | `config/products.yaml` | Product names, categories, descriptions, prices and image IDs / Nazwy produktów, kategorie, opisy, ceny i identyfikatory zdjęć |
 | `config/images.yaml` | Image paths and alt text in both languages / Ścieżki obrazów i opisy alternatywne w obu językach |
 | `config/content.en.yaml`, `config/content.pl.yaml` | Navigation, cart, checkout and scam lesson text / Teksty nawigacji, koszyka, zamówienia i poradnika |
+| `config/checkout.yaml` | Sample delivery profile and delivery fees / Przykładowy profil dostawy i koszty dostawy |
 | `config/store.yaml` | Default storefront and language, currency and reveal title / Domyślny sklep i język, waluta oraz tytuł ekranu oszustwa |
 
 Place new images in `public/images/` and reference their IDs from the catalog or storefront YAML. Rebuild after editing the files. Prices are illustrative and use PLN in both languages. The starter photos and product brands are fictional.

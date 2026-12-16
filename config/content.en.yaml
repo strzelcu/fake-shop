@@ -2,6 +2,8 @@ locale: en-GB
 pageDescription: An interactive storefront for learning to spot shopping scams.
 skip: Skip to products
 training: Scam awareness demo
+aiDisclosure: Built with AI in a few minutes
+aiLesson: The shop design, product images and sales copy were generated with AI in minutes. A convincing storefront is easy to make, so check who is behind it before you pay.
 appearance: Storefront
 appearanceLabel: Choose a storefront design
 language: Language
@@ -37,12 +39,67 @@ decrease: 'Decrease quantity of {product}'
 remove: 'Remove {product}'
 subtotal: Subtotal
 checkout: Continue to checkout
-checkoutTitle: Demo checkout
-checkoutDescription: Confirm the demo order to see what happens. This checkout uses no payment or personal information.
-confirm: Simulate payment
-backToBag: Back to bag
-revealIntro: This was a simulation. No money or personal information changed hands.
-revealExplanation: In a real scam, the seller could take your payment, disappear and never ship the order.
+checkoutFlow:
+  demo: Demo checkout
+  progress: Checkout progress
+  steps:
+    delivery: Delivery
+    payment: Payment
+    review: Review
+    authorize: Authorize
+  titles:
+    delivery: Delivery details
+    payment: Choose payment method
+    review: Review your order
+    authorize: Authorize payment
+    processing: Processing demo payment
+  profileHeading: Contact and address
+  profilePrompt: Use the sample profile to fill in the delivery and contact details.
+  useProfile: Use sample details
+  shippingHeading: Delivery method
+  shippingFee: Delivery
+  shippingPending: Choose delivery
+  shipping:
+    courier:
+      name: Courier delivery
+      description: To the sample address in 1–2 business days
+    locker:
+      name: Parcel locker
+      description: Demo locker 01 in 2–3 business days
+  methods:
+    card:
+      name: Credit or debit card
+      description: Authorize a charge with a demo card.
+      detailLabel: Demo card
+      detail: '•••• 4242'
+      use: Load demo card
+    mobile:
+      name: Mobile payment code
+      description: Use a six-digit code from the demo wallet.
+      detailLabel: Demo wallet code
+      detail: '482 715'
+      use: Use demo code
+    transfer:
+      name: Bank transfer
+      description: Approve a transfer from a demo bank account.
+      detailLabel: Demo bank account
+      detail: 'Current account · •••• 0001'
+      use: Select demo account
+  orderSummary: Order summary
+  total: Total to pay
+  backToBag: Back to bag
+  back: Back
+  continueToPayment: Continue to payment
+  continueToReview: Review order
+  payAmount: 'Pay {amount}'
+  merchant: Merchant
+  provider: Demo payment provider
+  demoNotice: This step uses the test payment details shown here.
+  approve: Approve demo payment
+  cancel: Cancel payment
+  processing: Authorizing the demo payment and returning to the shop…
+revealIntro: You completed a simulated purchase using only sample details.
+revealExplanation: 'In a real scam, the seller could take your {amount}, disappear and never ship the order.'
 revealHeading: What were the warning signs?
 returnToShop: Back to the shop
 learnMore: Read the scam guide

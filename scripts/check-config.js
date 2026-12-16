@@ -40,6 +40,7 @@ try {
   const looks = yaml('storefronts');
   const { products, categories } = yaml('products');
   const images = yaml('images');
+  const { sampleProfile, shippingFees } = yaml('checkout');
   const translations = languages.map((language) => yaml(`content.${language}`));
   const lookIds = uniqueById(looks, 'storefronts.yaml');
   const productIds = uniqueById(products, 'products.yaml');
@@ -50,6 +51,16 @@ try {
   check(/^[A-Z]{3}$/.test(store.currency), 'store.yaml currency must be a three-letter ISO currency code');
   text(store.siteName, 'store.siteName');
   text(store.revealTitle, 'store.revealTitle');
+
+  text(sampleProfile.email, 'checkout.sampleProfile.email');
+  for (const lang of languages) {
+    for (const field of ['name', 'street', 'city']) text(sampleProfile[lang]?.[field], `checkout.sampleProfile.${lang}.${field}`);
+  }
+  const shipping = Object.entries(shippingFees);
+  check(shipping.length > 0, 'checkout.yaml needs at least one delivery method');
+  for (const [id, fee] of shipping) {
+    check(slug.test(id) && Number.isFinite(fee) && fee >= 0, `Invalid delivery fee for ${id}`);
+  }
 
   for (const [id, image] of Object.entries(images)) {
     check(/^images\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_.-]+\.(?:webp|avif|png|jpe?g)$/i.test(image.src), `${id} must use a local path in public/images`);
@@ -87,8 +98,10 @@ try {
     }
   }
 
-  const [english, polish] = translations.map((translation) => {
+  const [english, polish] = translations.map((translation, index) => {
     new Intl.NumberFormat(translation.locale, { style: 'currency', currency: store.currency });
+    const delivery = translation.checkoutFlow.shipping;
+    check(Object.keys(delivery).length === shipping.length && shipping.every(([id]) => Object.hasOwn(delivery, id)), `checkoutFlow.shipping in content.${languages[index]}.yaml must match the delivery methods in checkout.yaml`);
     return translationFields(translation);
   });
   check(english.join('\n') === polish.join('\n'), 'English and Polish must define the same interface text fields');

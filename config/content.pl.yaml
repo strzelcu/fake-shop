@@ -2,6 +2,8 @@ locale: pl-PL
 pageDescription: Interaktywny sklep, w którym nauczysz się rozpoznawać oszustwa zakupowe.
 skip: Przejdź do produktów
 training: Symulacja edukacyjna
+aiDisclosure: Stworzono z AI w kilka minut
+aiLesson: Wygląd sklepu, zdjęcia produktów i teksty ofert powstały z pomocą AI w kilka minut. Wiarygodnie wyglądający sklep można stworzyć szybko, więc przed zapłatą sprawdź, kto za nim stoi.
 appearance: Wygląd sklepu
 appearanceLabel: Wybierz wygląd sklepu
 language: Język
@@ -35,14 +37,69 @@ quantity: 'Liczba sztuk: {product}'
 increase: 'Zwiększ liczbę sztuk: {product}'
 decrease: 'Zmniejsz liczbę sztuk: {product}'
 remove: 'Usuń z koszyka: {product}'
-subtotal: Suma
+subtotal: Suma produktów
 checkout: Przejdź do zamówienia
-checkoutTitle: Zamówienie demonstracyjne
-checkoutDescription: Potwierdź zamówienie, aby zobaczyć, co się stanie. W tej symulacji nie podajesz danych osobowych ani danych płatniczych.
-confirm: Symuluj płatność
-backToBag: Wróć do koszyka
-revealIntro: To była symulacja. Żadne pieniądze ani dane osobowe nie zostały przekazane.
-revealExplanation: W prawdziwym oszustwie sprzedawca mógłby zabrać pieniądze, zniknąć i nigdy nie wysłać zamówienia.
+checkoutFlow:
+  demo: Zamówienie demonstracyjne
+  progress: Etapy zamówienia
+  steps:
+    delivery: Dostawa
+    payment: Płatność
+    review: Przegląd
+    authorize: Autoryzacja
+  titles:
+    delivery: Dane dostawy
+    payment: Wybierz metodę płatności
+    review: Sprawdź zamówienie
+    authorize: Autoryzuj płatność
+    processing: Przetwarzanie płatności testowej
+  profileHeading: Dane kontaktowe i adres
+  profilePrompt: Użyj przykładowego profilu, aby uzupełnić dane kontaktowe i adres dostawy.
+  useProfile: Użyj przykładowych danych
+  shippingHeading: Sposób dostawy
+  shippingFee: Dostawa
+  shippingPending: Wybierz sposób dostawy
+  shipping:
+    courier:
+      name: Dostawa kurierem
+      description: Na przykładowy adres w 1–2 dni robocze
+    locker:
+      name: Automat paczkowy
+      description: Do automatu testowego 01 w 2–3 dni robocze
+  methods:
+    card:
+      name: Karta płatnicza
+      description: Autoryzuj obciążenie przy użyciu karty testowej.
+      detailLabel: Karta testowa
+      detail: '•••• 4242'
+      use: Wczytaj kartę testową
+    mobile:
+      name: Mobilny kod płatności
+      description: Użyj sześciocyfrowego kodu z portfela testowego.
+      detailLabel: Kod z portfela testowego
+      detail: '482 715'
+      use: Użyj kodu testowego
+    transfer:
+      name: Przelew bankowy
+      description: Zatwierdź przelew z testowego rachunku bankowego.
+      detailLabel: Testowy rachunek bankowy
+      detail: 'Rachunek bieżący · •••• 0001'
+      use: Wybierz rachunek testowy
+  orderSummary: Podsumowanie zamówienia
+  total: Do zapłaty
+  backToBag: Wróć do koszyka
+  back: Wstecz
+  continueToPayment: Przejdź do płatności
+  continueToReview: Sprawdź zamówienie
+  payAmount: 'Zapłać {amount}'
+  merchant: Sprzedawca
+  provider: Symulator płatności
+  demoNotice: Na tym etapie użyj podanych tu testowych danych płatniczych.
+  approve: Zatwierdź płatność testową
+  cancel: Anuluj płatność
+  processing: Autoryzujemy płatność testową i wracamy do sklepu…
+revealIntro: To była symulacja zakupu z użyciem przykładowych danych.
+revealExplanation: 'W prawdziwym oszustwie sprzedawca mógłby zatrzymać {amount}, zniknąć i nigdy nie wysłać zamówienia.'
 revealHeading: Jakie były sygnały ostrzegawcze?
 returnToShop: Wróć do sklepu
 learnMore: Przeczytaj poradnik

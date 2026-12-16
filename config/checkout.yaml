@@ -1,0 +1,14 @@
+sampleProfile:
+  email: alex@example.test
+  en:
+    name: Alex Example
+    street: 12 Sample Street
+    city: 00-000 Demo Town
+  pl:
+    name: Aleks Przykład
+    street: ul. Przykładowa 12
+    city: 00-000 Miasto Testowe
+
+shippingFees:
+  courier: 14.99
+  locker: 9.99

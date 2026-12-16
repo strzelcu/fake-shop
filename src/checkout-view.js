@@ -1,0 +1,145 @@
+import { checkout } from './config.js';
+import { icon } from './icons.js';
+import { escape, interpolate, panelHeading } from './views.js';
+
+export const checkoutSteps = ['delivery', 'payment', 'review', 'authorize'];
+const methodIcons = { card: 'card', mobile: 'phone', transfer: 'bank' };
+
+export function checkoutAmounts(subtotal, shipping) {
+  const fee = checkout.shippingFees[shipping] ?? null;
+  const total = (Math.round(subtotal * 100) + Math.round((fee ?? 0) * 100)) / 100;
+  return { subtotal, fee, total };
+}
+
+export function canContinueCheckout(draft) {
+  switch (draft.step) {
+    case 'delivery': return draft.profileLoaded && Boolean(draft.shipping);
+    case 'payment': return Boolean(draft.method);
+    case 'review': return true;
+    case 'authorize': return draft.instrumentLoaded;
+    default: return false;
+  }
+}
+
+function progressView(step, copy) {
+  const current = checkoutSteps.indexOf(step);
+  return `<ol class="checkout-steps" aria-label="${escape(copy.progress)}">${checkoutSteps.map((id, index) => {
+    const complete = index < current;
+    return `<li ${index === current ? 'aria-current="step"' : ''} class="${complete ? 'step-done' : ''}">
+      <span class="step-number" aria-hidden="true">${complete ? icon('check') : index + 1}</span>
+      <span>${escape(copy.steps[id])}</span>
+    </li>`;
+  }).join('')}</ol>`;
+}
+
+function profileView(lang) {
+  const { name, street, city } = checkout.sampleProfile[lang];
+  return `<div class="checkout-address">
+    <strong>${escape(name)}</strong>
+    <span>${escape(street)} · ${escape(city)}</span>
+    <span>${escape(checkout.sampleProfile.email)}</span>
+  </div>`;
+}
+
+function choicesView({ name, legend, choices, selected, prices = {}, showLegend = true }) {
+  return `<fieldset class="checkout-options">
+    <legend${showLegend ? '' : ' class="sr-only"'}>${escape(legend)}</legend>
+    ${Object.entries(choices).map(([id, choice]) => `<label class="checkout-choice">
+      <input type="radio" name="${name}" value="${escape(id)}" ${selected === id ? 'checked' : ''}>
+      ${methodIcons[id] ? icon(methodIcons[id], 'checkout-method-icon') : ''}
+      <span class="choice-description"><strong>${escape(choice.name)}</strong><small>${escape(choice.description)}</small></span>
+      ${prices[id] ? `<strong class="choice-price">${escape(prices[id])}</strong>` : ''}
+    </label>`).join('')}
+  </fieldset>`;
+}
+
+function deliveryView(draft, copy, lang, money) {
+  const prices = Object.fromEntries(Object.entries(checkout.shippingFees).map(([id, fee]) => [id, money(fee)]));
+  return `<section class="checkout-profile" aria-labelledby="checkout-profile-title">
+    <h3 id="checkout-profile-title" tabindex="-1">${escape(copy.profileHeading)}</h3>
+    ${draft.profileLoaded ? profileView(lang) : `<p>${escape(copy.profilePrompt)}</p>
+      <button type="button" class="checkout-secondary" data-action="checkout-profile">${icon('check')}${escape(copy.useProfile)}</button>`}
+  </section>
+  ${choicesView({ name: 'shipping', legend: copy.shippingHeading, choices: copy.shipping, selected: draft.shipping, prices })}`;
+}
+
+function paymentView(draft, copy) {
+  return choicesView({ name: 'method', legend: copy.titles.payment, choices: copy.methods, selected: draft.method, showLegend: false });
+}
+
+function reviewView(draft, copy, lang) {
+  const shipping = copy.shipping[draft.shipping];
+  const method = copy.methods[draft.method];
+  return `<div class="checkout-review">
+    <section><h3>${escape(copy.profileHeading)}</h3>${profileView(lang)}</section>
+    <section><h3>${escape(copy.shippingHeading)}</h3><strong>${escape(shipping.name)}</strong><p>${escape(shipping.description)}</p></section>
+    <section><h3>${escape(copy.steps.payment)}</h3><strong>${escape(method.name)}</strong></section>
+  </div>`;
+}
+
+function orderSummary(items, amounts, t, lang, money) {
+  const copy = t.checkoutFlow;
+  const shipping = amounts.fee === null ? copy.shippingPending : money(amounts.fee);
+  return `<aside class="checkout-summary" aria-labelledby="checkout-summary-title">
+    <h3 id="checkout-summary-title">${escape(copy.orderSummary)}</h3>
+    <ul class="checkout-items">${items.map(({ product, quantity }) => `<li>
+      <span>${quantity} × ${escape(product[lang].name)}</span><strong>${escape(money(product.price * quantity))}</strong>
+    </li>`).join('')}</ul>
+    <dl class="checkout-math">
+      <div><dt>${escape(t.subtotal)}</dt><dd>${escape(money(amounts.subtotal))}</dd></div>
+      <div><dt>${escape(copy.shippingFee)}</dt><dd>${escape(shipping)}</dd></div>
+      ${amounts.fee === null ? '' : `<div class="checkout-total"><dt>${escape(copy.total)}</dt><dd>${escape(money(amounts.total))}</dd></div>`}
+    </dl>
+  </aside>`;
+}
+
+function paymentProvider(draft, shopName, amount, t) {
+  const copy = t.checkoutFlow;
+  const processing = draft.step === 'processing';
+  const method = copy.methods[draft.method];
+  return `<div class="panel-body payment-provider">
+    <span class="checkout-tag">${icon('shield')}${escape(copy.provider)}</span>
+    ${panelHeading(copy.titles[draft.step], t, !processing)}
+    <dl class="provider-transaction">
+      <div><dt>${escape(copy.merchant)}</dt><dd>${escape(shopName)}</dd></div>
+      <div><dt>${escape(copy.total)}</dt><dd>${escape(amount)}</dd></div>
+    </dl>
+    ${processing ? `<div class="payment-processing" role="status"><span class="payment-spinner" aria-hidden="true"></span><p>${escape(copy.processing)}</p></div>` : `
+      <p class="provider-note">${escape(copy.demoNotice)}</p>
+      <section class="provider-instrument" aria-labelledby="instrument-title">
+        <span class="instrument-icon">${icon(methodIcons[draft.method])}</span>
+        <div>
+          <h3 id="instrument-title" tabindex="-1">${escape(draft.instrumentLoaded ? method.detailLabel : method.name)}</h3>
+          ${draft.instrumentLoaded ? `<p class="instrument-detail">${escape(method.detail)}</p>` : `<button type="button" class="checkout-secondary" data-action="checkout-instrument">${escape(method.use)}</button>`}
+        </div>
+      </section>
+      <button type="button" class="primary full" data-action="checkout-approve" ${canContinueCheckout(draft) ? '' : 'disabled'}>${escape(copy.approve)}${icon('arrowRight')}</button>
+      <button type="button" class="text-button provider-cancel" data-action="checkout-back">${icon('arrowLeft')}${escape(copy.cancel)}</button>`}
+  </div>`;
+}
+
+export function checkoutView({ draft, items, subtotal, shopName, t, lang, money }) {
+  const copy = t.checkoutFlow;
+  const amounts = checkoutAmounts(subtotal, draft.shipping);
+  if (draft.step === 'authorize' || draft.step === 'processing') return paymentProvider(draft, shopName, money(amounts.total), t);
+
+  const stages = {
+    delivery: { body: () => deliveryView(draft, copy, lang, money), next: copy.continueToPayment, back: copy.backToBag },
+    payment: { body: () => paymentView(draft, copy), next: copy.continueToReview, back: copy.back },
+    review: { body: () => reviewView(draft, copy, lang), next: interpolate(copy.payAmount, { amount: money(amounts.total) }), back: copy.back },
+  };
+  const stage = stages[draft.step];
+  return `<div class="panel-body checkout-body">
+    <span class="checkout-tag">${icon('shield')}${escape(copy.demo)}</span>
+    ${panelHeading(copy.titles[draft.step], t)}
+    ${progressView(draft.step, copy)}
+    <div class="checkout-layout">
+      <div class="checkout-main">${stage.body()}</div>
+      ${orderSummary(items, amounts, t, lang, money)}
+      <div class="checkout-actions">
+        <button type="button" class="primary" data-action="checkout-next" ${canContinueCheckout(draft) ? '' : 'disabled'}>${escape(stage.next)}${icon('arrowRight')}</button>
+        <button type="button" class="text-button" data-action="checkout-back">${icon('arrowLeft')}${escape(stage.back)}</button>
+      </div>
+    </div>
+  </div>`;
+}
