@@ -81,7 +81,7 @@ function practiceView({ examples, entries }, copy, hint) {
 }
 
 function choicesView({ name, legend, choices, selected, prices = {}, showLegend = true }) {
-  return `<fieldset class="checkout-options">
+  return `<fieldset class="checkout-options" aria-describedby="checkout-${name}-error">
     <legend${showLegend ? '' : ' class="sr-only"'}>${escape(legend)}</legend>
     ${Object.entries(choices).map(([id, choice]) => `<label class="checkout-choice">
       <input type="radio" name="${name}" value="${escape(id)}" ${selected === id ? 'checked' : ''}>
@@ -89,6 +89,7 @@ function choicesView({ name, legend, choices, selected, prices = {}, showLegend 
       <span class="choice-description"><strong>${escape(choice.name)}</strong><small>${escape(choice.description)}</small></span>
       ${prices[id] ? `<strong class="choice-price">${escape(prices[id])}</strong>` : ''}
     </label>`).join('')}
+    <small id="checkout-${name}-error" class="checkout-choice-error practice-error" role="status"></small>
   </fieldset>`;
 }
 
@@ -135,24 +136,28 @@ function paymentProvider(draft, shopName, amount, t, lang) {
   const copy = t.checkoutFlow;
   const processing = draft.step === 'processing';
   const method = copy.methods[draft.method];
-  return `<div class="panel-body payment-provider">
-    <span class="checkout-tag">${icon('shield')}${escape(copy.provider)}</span>
-    ${panelHeading(copy.titles[draft.step], t, !processing)}
-    <dl class="provider-transaction">
-      <div><dt>${escape(copy.merchant)}</dt><dd>${processing ? escape(shopName) : `<button type="button" class="provider-merchant" data-action="merchant">${escape(shopName)}</button>`}</dd></div>
-      <div><dt>${escape(copy.total)}</dt><dd>${escape(amount)}</dd></div>
-    </dl>
-    ${processing ? `<div class="payment-processing" role="status"><span class="payment-spinner" aria-hidden="true"></span><p>${escape(copy.processing)}</p></div>` : `
-      <p class="provider-note">${escape(copy.authorizationHint)}</p>
-      <section class="provider-instrument" aria-labelledby="instrument-title">
-        <div class="instrument-heading">
-          <span class="instrument-icon">${icon(methodIcons[draft.method])}</span>
-          <h3 id="instrument-title">${escape(method.name)}</h3>
-        </div>
-        ${practiceView(checkoutPractice(draft, lang), copy.practice, copy.practice.paymentHint)}
-      </section>
-      <button type="button" class="primary full" data-action="checkout-approve" ${canContinueCheckout(draft, lang) ? '' : 'disabled'}>${escape(copy.approve)}${icon('arrowRight')}</button>
-      <button type="button" class="text-button provider-cancel" data-action="checkout-back">${icon('arrowLeft')}${escape(copy.cancel)}</button>`}
+  return `<div class="checkout-shell payment-provider">
+    <div class="checkout-scroll">
+      <span class="checkout-tag">${icon('shield')}${escape(copy.provider)}</span>
+      ${panelHeading(copy.titles[draft.step], t, !processing)}
+      <dl class="provider-transaction">
+        <div><dt>${escape(copy.merchant)}</dt><dd>${processing ? escape(shopName) : `<button type="button" class="provider-merchant" data-action="merchant">${escape(shopName)}</button>`}</dd></div>
+        <div><dt>${escape(copy.total)}</dt><dd>${escape(amount)}</dd></div>
+      </dl>
+      ${processing ? `<div class="payment-processing" role="status"><span class="payment-spinner" aria-hidden="true"></span><p>${escape(copy.processing)}</p></div>` : `
+        <p class="provider-note">${escape(copy.authorizationHint)}</p>
+        <section class="provider-instrument" aria-labelledby="instrument-title">
+          <div class="instrument-heading">
+            <span class="instrument-icon">${icon(methodIcons[draft.method])}</span>
+            <h3 id="instrument-title">${escape(method.name)}</h3>
+          </div>
+          ${practiceView(checkoutPractice(draft, lang), copy.practice, copy.practice.paymentHint)}
+        </section>`}
+    </div>
+    ${processing ? '' : `<div class="checkout-actions">
+      <button type="button" class="primary" data-action="checkout-approve">${escape(copy.approve)}${icon('arrowRight')}</button>
+      <button type="button" class="text-button" data-action="checkout-back">${icon('arrowLeft')}${escape(copy.cancel)}</button>
+    </div>`}
   </div>`;
 }
 
@@ -167,17 +172,19 @@ export function checkoutView({ draft, items, subtotal, shopName, t, lang, money 
     review: { body: () => reviewView(draft, copy), next: interpolate(copy.payAmount, { amount: money(amounts.total) }), back: copy.back },
   };
   const stage = stages[draft.step];
-  return `<div class="panel-body checkout-body">
-    <span class="checkout-tag">${icon('bag')}${escape(copy.orderLabel)}</span>
-    ${panelHeading(copy.titles[draft.step], t)}
-    ${progressView(draft.step, copy)}
-    <div class="checkout-layout">
-      <div class="checkout-main">${stage.body()}</div>
-      ${orderSummary(items, amounts, t, lang, money)}
-      <div class="checkout-actions">
-        <button type="button" class="primary" data-action="checkout-next" ${canContinueCheckout(draft, lang) ? '' : 'disabled'}>${escape(stage.next)}${icon('arrowRight')}</button>
-        <button type="button" class="text-button" data-action="checkout-back">${icon('arrowLeft')}${escape(stage.back)}</button>
+  return `<div class="checkout-shell checkout-body">
+    <div class="checkout-scroll">
+      <span class="checkout-tag">${icon('bag')}${escape(copy.orderLabel)}</span>
+      ${panelHeading(copy.titles[draft.step], t)}
+      ${progressView(draft.step, copy)}
+      <div class="checkout-layout">
+        <div class="checkout-main">${stage.body()}</div>
+        ${orderSummary(items, amounts, t, lang, money)}
       </div>
+    </div>
+    <div class="checkout-actions">
+      <button type="button" class="primary" data-action="checkout-next">${escape(stage.next)}${icon('arrowRight')}</button>
+      <button type="button" class="text-button" data-action="checkout-back">${icon('arrowLeft')}${escape(stage.back)}</button>
     </div>
   </div>`;
 }

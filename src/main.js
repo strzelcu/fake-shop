@@ -27,6 +27,7 @@ const storefront = document.querySelector('#storefront');
 const panel = document.querySelector('#shop-panel');
 const notice = document.querySelector('#notice');
 const lookById = new Map(looks.map((look) => [look.id, look]));
+const defaultShipping = Object.entries(checkout.shippingFees).reduce((cheapest, option) => option[1] < cheapest[1] ? option : cheapest)[0];
 const params = new URLSearchParams(location.search);
 const preferredLanguage = navigator.language.toLowerCase().split('-')[0];
 const requestedLanguage = params.get('lang');
@@ -220,20 +221,40 @@ function closePanel() {
 
 function startCheckout() {
   if (!state.cart.size) return;
-  state.checkout ??= { step: 'delivery', addressEntries: {}, shipping: null, method: null, paymentEntries: {} };
+  state.checkout ??= { step: 'delivery', addressEntries: {}, shipping: defaultShipping, method: null, paymentEntries: {} };
   openPanel('checkout');
 }
 
 function refreshCheckout(focus) {
-  const scroll = panel.scrollTop;
+  const scroll = panel.querySelector('.checkout-scroll').scrollTop;
   renderPanel();
-  panel.scrollTop = scroll;
+  panel.querySelector('.checkout-scroll').scrollTop = scroll;
   panel.querySelector(focus)?.focus({ preventScroll: true });
+}
+
+function verifyCheckoutStep(draft) {
+  let firstInvalid;
+  for (const input of panel.querySelectorAll('[data-practice-field]')) {
+    if (!updatePracticeInput(input, true) && !firstInvalid) firstInvalid = input;
+  }
+  if (firstInvalid) {
+    firstInvalid.focus();
+    return false;
+  }
+  if (canContinueCheckout(draft, state.lang)) return true;
+
+  const group = panel.querySelector('.checkout-options');
+  if (group) {
+    const copy = strings().checkoutFlow;
+    group.querySelector('.checkout-choice-error').textContent = draft.step === 'delivery' ? copy.shippingPending : copy.titles.payment;
+    group.querySelector('input').focus();
+  }
+  return false;
 }
 
 function nextCheckoutStep() {
   const draft = activeCheckout();
-  if (!draft || !canContinueCheckout(draft, state.lang)) return;
+  if (!draft || !verifyCheckoutStep(draft)) return;
   const next = checkoutSteps[checkoutSteps.indexOf(draft.step) + 1];
   if (!next) return;
   draft.step = next;
@@ -255,7 +276,7 @@ function previousCheckoutStep() {
 
 function approveCheckout() {
   const draft = activeCheckout();
-  if (draft?.step !== 'authorize' || !canContinueCheckout(draft, state.lang) || !state.cart.size) return;
+  if (draft?.step !== 'authorize' || !state.cart.size || !verifyCheckoutStep(draft)) return;
   const { total } = checkoutAmounts(subtotal(), draft.shipping);
   const { product } = cartItems().reduce((largest, item) => discount(item.product) > discount(largest.product) ? item : largest);
   const report = { product, amount: total, look: state.look, method: draft.method, merchantViewed: state.merchantViewed };
@@ -279,7 +300,7 @@ function practiceField(input) {
   const draft = activeCheckout();
   const practice = draft && checkoutPractice(draft, state.lang);
   if (!practice || !Object.hasOwn(practice.examples, field)) return null;
-  return { field, entries: practice.entries, draft };
+  return { field, entries: practice.entries };
 }
 
 function practiceFeedback(input, message) {
@@ -291,13 +312,13 @@ function practiceFeedback(input, message) {
 function updatePracticeInput(input, showError = false) {
   const practice = practiceField(input);
   if (!practice) return;
-  const { field, entries, draft } = practice;
+  const { field, entries } = practice;
   const formatMessage = strings().checkoutFlow.practice.formats[field];
   const value = normalizePracticeValue(field, input.value);
   if (value === null) {
     input.value = entries[field] ?? '';
     practiceFeedback(input, formatMessage);
-    return;
+    return false;
   }
 
   entries[field] = value;
@@ -306,8 +327,7 @@ function updatePracticeInput(input, showError = false) {
   input.dataset.complete = String(valid);
   const validate = showError || input.getAttribute('aria-invalid') === 'true';
   practiceFeedback(input, !valid && validate ? formatMessage : '');
-  const action = draft.step === 'delivery' ? 'checkout-next' : 'checkout-approve';
-  panel.querySelector(`[data-action="${action}"]`).disabled = !canContinueCheckout(draft, state.lang);
+  return valid;
 }
 
 function guardPracticeInsert(event, inserted) {
@@ -386,6 +406,12 @@ panel.addEventListener('input', (event) => {
 
 panel.addEventListener('focusout', (event) => updatePracticeInput(event.target, true));
 
+panel.addEventListener('keydown', (event) => {
+  if (event.key !== 'Enter' || event.isComposing || activeCheckout()?.step !== 'delivery' || !practiceField(event.target)) return;
+  event.preventDefault();
+  nextCheckoutStep();
+});
+
 panel.addEventListener('beforeinput', (event) => {
   if (event.cancelable && event.inputType?.startsWith('insert')) guardPracticeInsert(event, event.data);
 });
@@ -399,6 +425,7 @@ panel.addEventListener('change', (event) => {
   const isShipping = name === 'shipping' && draft.step === 'delivery' && Object.hasOwn(checkout.shippingFees, value);
   const isMethod = name === 'method' && draft.step === 'payment' && Object.hasOwn(strings().checkoutFlow.methods, value);
   if (!isShipping && !isMethod) return;
+  panel.querySelectorAll('[data-practice-field]').forEach((input) => updatePracticeInput(input));
   draft[name] = value;
   refreshCheckout(`[name="${name}"]:checked`);
 });
