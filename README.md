@@ -1,5 +1,7 @@
 # Fake Shop / Fałszywy sklep
 
+[Live demo / Wersja online](https://strzelcu.github.io/fake-shop/)
+
 Fake Shop is a bilingual shopping-scam simulator. Pick a storefront and a language from the top bar, add any product to the bag, and select **Continue to checkout → Simulate payment**. Every storefront ends with the same **Scammed** reveal and a short explanation of the warning signs. The demo has no payment form, account, or submission endpoint.
 
 Fake Shop to dwujęzyczna symulacja oszustwa zakupowego. Wybierz wygląd sklepu i język na górnym pasku, dodaj dowolny produkt do koszyka i wybierz **Przejdź do zamówienia → Symuluj płatność**. We wszystkich sklepach zobaczysz ten sam ekran **Scammed** z wyjaśnieniem sygnałów ostrzegawczych. Symulacja nie zawiera formularza płatności ani rejestracji i nie wysyła danych.
@@ -16,6 +18,10 @@ npm run dev
 Run `npm run check` to validate the YAML. `npm run build` validates it and writes a static site to `dist/`. `npm run preview` serves that build locally. Any static web server can serve `dist/`, including from a subdirectory.
 
 `npm run check` sprawdza konfigurację YAML. `npm run build` generuje statyczną stronę w katalogu `dist/`, a `npm run preview` uruchamia lokalny podgląd wersji produkcyjnej.
+
+## GitHub Pages
+
+Each push to `main` builds and deploys `dist/` to `/fake-shop/` through GitHub Actions. Po każdej zmianie na gałęzi `main` GitHub Actions buduje i publikuje stronę pod adresem `/fake-shop/`.
 
 ## Configure the shop / Konfiguracja sklepu
 
