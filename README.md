@@ -2,9 +2,9 @@
 
 [Live demo / Wersja online](https://strzelcu.github.io/fake-shop/)
 
-Fake Shop is a bilingual shopping-scam simulator. The browser assigns one fictional storefront at the start of the session and keeps it when you reload or change language. During checkout, type the displayed fictional address and the sample details for the selected payment method. After payment approval, **Scammed** explains the warning signs in the chosen storefront and shows that its design, product images and copy were generated with AI in a few minutes. The exercise accepts only the displayed sample values and runs entirely in the browser.
+Fake Shop is a bilingual shopping-scam simulator. The browser assigns one fictional storefront at the start of the session and keeps it when you reload or change language. During checkout, enter fictional delivery and payment details. The examples show the expected format. After payment approval, **Scammed** explains the warning signs in the chosen storefront and shows that its design, product images and copy were generated with AI in a few minutes. Card and code fields use fixed training prefixes, and the exercise runs entirely in the browser.
 
-Fake Shop to dwujęzyczna symulacja oszustwa zakupowego. Przeglądarka wybiera jeden wygląd fikcyjnego sklepu na początku sesji i zachowuje go po odświeżeniu lub zmianie języka. Podczas zakupów uczestnik przepisuje podany fikcyjny adres i dane wybranej metody płatności. Po zatwierdzeniu płatności ekran **Scammed** omawia sygnały ostrzegawcze z odwiedzonego sklepu i ujawnia, że jego wygląd, zdjęcia i teksty powstały z pomocą AI w kilka minut. Ćwiczenie przyjmuje wyłącznie pokazane dane ze wzoru i przebiega w całości w przeglądarce.
+Fake Shop to dwujęzyczna symulacja oszustwa zakupowego. Przeglądarka wybiera jeden wygląd fikcyjnego sklepu na początku sesji i zachowuje go po odświeżeniu lub zmianie języka. Podczas zakupów uczestnik podaje wymyślone dane dostawy i płatności, a przykłady pokazują wymagany format. Po zatwierdzeniu płatności ekran **Scammed** omawia sygnały ostrzegawcze z odwiedzonego sklepu i ujawnia, że jego wygląd, zdjęcia i teksty powstały z pomocą AI w kilka minut. Karta i kody mają stałe prefiksy ćwiczebne, a całość działa w przeglądarce.
 
 ## Run locally / Uruchomienie lokalne
 

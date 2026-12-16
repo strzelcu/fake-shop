@@ -59,11 +59,21 @@ checkoutFlow:
     processing: Przetwarzanie płatności
   profileHeading: Dane kontaktowe i adres
   practice:
-    addressHint: Przepisz fikcyjny adres ze wzorów podanych przy polach.
-    paymentHint: Przepisz dane ćwiczebne pokazane przy polach.
-    sample: Wzór
-    mismatch: Wpisz wartość zgodną ze wzorem.
-    manualEntry: Przepisz wartość ze wzoru klawiaturą.
+    addressHint: Wpisz wymyślone dane dostawy. W e-mailu użyj na przykład domeny .test lub example.com.
+    paymentHint: Wprowadź własne dane ćwiczebne. Prefiks widoczny przy numerze jest stały.
+    sample: Przykład
+    formats:
+      name: Wpisz imię i nazwisko.
+      street: Wpisz ulicę i numer budynku.
+      postalCode: Wpisz pięć cyfr lub kod w formacie 00-000.
+      city: Wpisz nazwę miejscowości.
+      email: Użyj adresu w domenie .test, example.com, example.net lub example.org.
+      holder: Wpisz przykładowe imię i nazwisko.
+      number: Wpisz 12 cyfr po stałym prefiksie 0000.
+      expiration: Wpisz ważny miesiąc i dwie cyfry roku w formacie MM/RR lub MMRR.
+      verification: Wpisz trzy lub cztery cyfry.
+      mobileCode: Wpisz cztery cyfry kodu ćwiczebnego.
+      transferReference: Wpisz od 4 do 10 znaków. Użyj liter A–Z lub cyfr.
     fields:
       name: Imię i nazwisko
       street: Ulica i numer
@@ -72,7 +82,7 @@ checkoutFlow:
       email: Adres e-mail
       holder: Imię i nazwisko na karcie ćwiczebnej
       number: Numer karty ćwiczebnej
-      expiration: Ważność (MMRR)
+      expiration: Ważność (MM/RR)
       verification: Kod karty ćwiczebnej
       mobileCode: Kod ćwiczebny z portfela
       transferReference: Tytuł przelewu ćwiczebnego
@@ -92,7 +102,7 @@ checkoutFlow:
       description: Uzupełnij dane karty, aby zatwierdzić płatność.
     mobile:
       name: Mobilny kod płatności
-      description: Przepisz sześciocyfrowy kod z portfela.
+      description: Wpisz czterocyfrowy kod ćwiczebny.
     transfer:
       name: Przelew bankowy
       description: Wpisz tytuł przelewu, aby go zatwierdzić.

@@ -1,10 +1,10 @@
 import { checkout } from './config.js';
 import { icon } from './icons.js';
+import { normalizePracticeValue, practiceFields, validPracticeValue } from './practice-fields.js';
 import { escape, interpolate, panelHeading } from './views.js';
 
 export const checkoutSteps = ['delivery', 'payment', 'review', 'authorize'];
 const methodIcons = { card: 'card', mobile: 'phone', transfer: 'bank' };
-const numericFields = new Set(['number', 'expiration', 'verification', 'mobileCode']);
 
 export function checkoutAmounts(subtotal, shipping) {
   const fee = checkout.shippingFees[shipping] ?? null;
@@ -17,21 +17,21 @@ export function checkoutPractice(draft, lang) {
   if (draft.step === 'delivery') {
     const { name, street, city } = sampleProfile[lang];
     return {
-      values: { name, street, postalCode: sampleProfile.postalCode, city, email: sampleProfile.email },
-      progress: draft.addressProgress,
+      examples: { name, street, postalCode: sampleProfile.postalCode, city, email: sampleProfile.email },
+      entries: draft.addressEntries,
     };
   }
   if (draft.step !== 'authorize') return null;
   const payment = samplePayments[draft.method];
   return {
-    values: draft.method === 'card' ? { holder: sampleProfile[lang].name, ...payment } : payment,
-    progress: draft.paymentProgress,
+    examples: draft.method === 'card' ? { holder: sampleProfile[lang].name, ...payment } : payment,
+    entries: draft.paymentEntries,
   };
 }
 
 export function canContinueCheckout(draft, lang) {
   const practice = checkoutPractice(draft, lang);
-  const complete = practice && Object.entries(practice.values).every(([field, example]) => practice.progress[field] === example.length);
+  const complete = practice && Object.keys(practice.examples).every((field) => validPracticeValue(field, practice.entries[field]));
   switch (draft.step) {
     case 'delivery': return complete && Boolean(draft.shipping);
     case 'payment': return Boolean(draft.method);
@@ -52,25 +52,29 @@ function progressView(step, copy) {
   }).join('')}</ol>`;
 }
 
-function profileView(lang) {
-  const { name, street, city } = checkout.sampleProfile[lang];
+function profileView({ name, street, postalCode, city, email }) {
+  const formattedCode = postalCode.trim().replace(/^(\d{2})[- ]?(\d{3})$/, '$1-$2');
   return `<div class="checkout-address">
-    <strong>${escape(name)}</strong>
-    <span>${escape(street)} · ${escape(checkout.sampleProfile.postalCode)} ${escape(city)}</span>
-    <span>${escape(checkout.sampleProfile.email)}</span>
+    <strong>${escape(name.trim())}</strong>
+    <span>${escape(street.trim())} · ${escape(formattedCode)} ${escape(city.trim())}</span>
+    <span>${escape(email.trim())}</span>
   </div>`;
 }
 
-function practiceView({ values, progress }, copy, hint) {
+function practiceView({ examples, entries }, copy, hint) {
   return `<p class="practice-hint">${escape(hint)}</p>
-    <div class="practice-fields">${Object.entries(values).map(([field, example]) => {
+    <div class="practice-fields">${Object.entries(examples).map(([field, example]) => {
       const id = `practice-${escape(field)}`;
-      const value = example.slice(0, progress[field] ?? 0);
-      const mode = numericFields.has(field) ? 'numeric' : field === 'email' ? 'email' : 'text';
+      const { prefix, maxLength, inputMode = 'text' } = practiceFields[field];
+      const value = entries[field] ?? '';
+      const hintValue = normalizePracticeValue(field, example);
       return `<div class="practice-field" data-field="${escape(field)}">
         <label for="${id}">${escape(copy.fields[field])}</label>
-        <small id="${id}-example" class="practice-example">${escape(copy.sample)} <b>${escape(example)}</b></small>
-        <input id="${id}" data-practice-field="${escape(field)}" data-complete="${value === example}" type="text" inputmode="${mode}" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" maxlength="${example.length}" aria-required="true" aria-describedby="${id}-example ${id}-error" value="${escape(value)}">
+        <small id="${id}-example" class="practice-example">${escape(copy.sample)} <b>${escape(hintValue)}</b></small>
+        <div class="practice-control">
+          ${prefix ? `<span class="practice-prefix" id="${id}-prefix">${escape(prefix)}</span>` : ''}
+          <input id="${id}" data-practice-field="${escape(field)}" data-complete="${validPracticeValue(field, value)}" type="text" inputmode="${inputMode}" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" maxlength="${maxLength}" aria-required="true" aria-describedby="${prefix ? `${id}-prefix ` : ''}${id}-example ${id}-error" value="${escape(value)}">
+        </div>
         <small id="${id}-error" class="practice-error" role="status"></small>
       </div>`;
     }).join('')}</div>`;
@@ -101,11 +105,11 @@ function paymentView(draft, copy) {
   return choicesView({ name: 'method', legend: copy.titles.payment, choices: copy.methods, selected: draft.method, showLegend: false });
 }
 
-function reviewView(draft, copy, lang) {
+function reviewView(draft, copy) {
   const shipping = copy.shipping[draft.shipping];
   const method = copy.methods[draft.method];
   return `<div class="checkout-review">
-    <section><h3>${escape(copy.profileHeading)}</h3>${profileView(lang)}</section>
+    <section><h3>${escape(copy.profileHeading)}</h3>${profileView(draft.addressEntries)}</section>
     <section><h3>${escape(copy.shippingHeading)}</h3><strong>${escape(shipping.name)}</strong><p>${escape(shipping.description)}</p></section>
     <section><h3>${escape(copy.steps.payment)}</h3><strong>${escape(method.name)}</strong></section>
   </div>`;
@@ -160,7 +164,7 @@ export function checkoutView({ draft, items, subtotal, shopName, t, lang, money 
   const stages = {
     delivery: { body: () => deliveryView(draft, copy, lang, money), next: copy.continueToPayment, back: copy.backToBag },
     payment: { body: () => paymentView(draft, copy), next: copy.continueToReview, back: copy.back },
-    review: { body: () => reviewView(draft, copy, lang), next: interpolate(copy.payAmount, { amount: money(amounts.total) }), back: copy.back },
+    review: { body: () => reviewView(draft, copy), next: interpolate(copy.payAmount, { amount: money(amounts.total) }), back: copy.back },
   };
   const stage = stages[draft.step];
   return `<div class="panel-body checkout-body">

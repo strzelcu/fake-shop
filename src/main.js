@@ -11,6 +11,7 @@ import './looks.css';
 import { categories, checkout, content, looks, productById, products, store } from './config.js';
 import { canContinueCheckout, checkoutAmounts, checkoutPractice, checkoutSteps, checkoutView } from './checkout-view.js';
 import { icon } from './icons.js';
+import { normalizePracticeValue, practiceFields, validPracticeValue } from './practice-fields.js';
 import {
   cartView, catalogView, discount, escape, guideView, interpolate, merchantView,
   productView, revealView, searchResultsView, searchView, storefrontView,
@@ -219,7 +220,7 @@ function closePanel() {
 
 function startCheckout() {
   if (!state.cart.size) return;
-  state.checkout ??= { step: 'delivery', addressProgress: {}, shipping: null, method: null, paymentProgress: {} };
+  state.checkout ??= { step: 'delivery', addressEntries: {}, shipping: null, method: null, paymentEntries: {} };
   openPanel('checkout');
 }
 
@@ -247,7 +248,7 @@ function previousCheckoutStep() {
     openPanel('cart');
     return;
   }
-  if (draft.step === 'authorize') draft.paymentProgress = {};
+  if (draft.step === 'authorize') draft.paymentEntries = {};
   draft.step = previous;
   openPanel('checkout');
 }
@@ -258,6 +259,8 @@ function approveCheckout() {
   const { total } = checkoutAmounts(subtotal(), draft.shipping);
   const { product } = cartItems().reduce((largest, item) => discount(item.product) > discount(largest.product) ? item : largest);
   const report = { product, amount: total, look: state.look, method: draft.method, merchantViewed: state.merchantViewed };
+  draft.addressEntries = {};
+  draft.paymentEntries = {};
   draft.step = 'processing';
   openPanel('checkout');
   setTimeout(() => {
@@ -275,11 +278,9 @@ function practiceField(input) {
   const field = input.dataset.practiceField;
   const draft = activeCheckout();
   const practice = draft && checkoutPractice(draft, state.lang);
-  if (!practice || !Object.hasOwn(practice.values, field)) return null;
-  return { field, example: practice.values[field], progress: practice.progress, draft };
+  if (!practice || !Object.hasOwn(practice.examples, field)) return null;
+  return { field, entries: practice.entries, draft };
 }
-
-const matchesPractice = (example, value) => example.toLowerCase().startsWith(value.toLowerCase());
 
 function practiceFeedback(input, message) {
   input.setAttribute('aria-invalid', String(Boolean(message)));
@@ -287,24 +288,40 @@ function practiceFeedback(input, message) {
   if (status.textContent !== message) status.textContent = message;
 }
 
-function updatePracticeInput(event) {
-  const input = event.target;
+function updatePracticeInput(input, showError = false) {
   const practice = practiceField(input);
   if (!practice) return;
-  const { field, example, progress, draft } = practice;
-  const matches = matchesPractice(example, input.value);
-  const deleting = event.inputType?.startsWith('delete');
-  let length = progress[field] ?? 0;
-  if (matches) length = input.value.length;
-  else if (deleting) length = input.selectionStart ?? length;
-  const value = example.slice(0, length);
-  // Keep the length of the matched example, even when a browser supplies an unsolicited value.
-  progress[field] = value.length;
+  const { field, entries, draft } = practice;
+  const formatMessage = strings().checkoutFlow.practice.formats[field];
+  const value = normalizePracticeValue(field, input.value);
+  if (value === null) {
+    input.value = entries[field] ?? '';
+    practiceFeedback(input, formatMessage);
+    return;
+  }
+
+  entries[field] = value;
   if (input.value !== value) input.value = value;
-  input.dataset.complete = String(value === example);
-  practiceFeedback(input, matches || deleting ? '' : strings().checkoutFlow.practice.mismatch);
+  const valid = validPracticeValue(field, value);
+  input.dataset.complete = String(valid);
+  const validate = showError || input.getAttribute('aria-invalid') === 'true';
+  practiceFeedback(input, !valid && validate ? formatMessage : '');
   const action = draft.step === 'delivery' ? 'checkout-next' : 'checkout-approve';
   panel.querySelector(`[data-action="${action}"]`).disabled = !canContinueCheckout(draft, state.lang);
+}
+
+function guardPracticeInsert(event, inserted) {
+  const input = event.target;
+  const practice = practiceField(input);
+  if (!practice || !practiceFields[practice.field].prefix || typeof inserted !== 'string') return;
+
+  const start = input.selectionStart ?? input.value.length;
+  const end = input.selectionEnd ?? start;
+  const candidate = input.value.slice(0, start) + inserted + input.value.slice(end);
+  if (normalizePracticeValue(practice.field, candidate) === null) {
+    event.preventDefault();
+    practiceFeedback(input, strings().checkoutFlow.practice.formats[practice.field]);
+  }
 }
 
 function navigate(deals, destination) {
@@ -364,32 +381,16 @@ app.addEventListener('click', (event) => {
 
 panel.addEventListener('input', (event) => {
   if (event.target.id === 'product-search') updateSearch(event.target.value);
-  else updatePracticeInput(event);
+  else updatePracticeInput(event.target);
 });
+
+panel.addEventListener('focusout', (event) => updatePracticeInput(event.target, true));
 
 panel.addEventListener('beforeinput', (event) => {
-  if (!event.cancelable || !event.inputType?.startsWith('insert')) return;
-  const input = event.target;
-  const practice = practiceField(input);
-  if (!practice) return;
-  const { field, example, progress } = practice;
-  const current = example.slice(0, progress[field] ?? 0);
-  const start = input.selectionStart ?? current.length;
-  const end = input.selectionEnd ?? start;
-  const candidate = current.slice(0, start) + (event.data ?? '') + current.slice(end);
-  if (event.data === null || !matchesPractice(example, candidate)) {
-    event.preventDefault();
-    practiceFeedback(input, strings().checkoutFlow.practice.mismatch);
-  }
+  if (event.cancelable && event.inputType?.startsWith('insert')) guardPracticeInsert(event, event.data);
 });
 
-for (const type of ['paste', 'drop']) {
-  panel.addEventListener(type, (event) => {
-    if (!practiceField(event.target)) return;
-    event.preventDefault();
-    practiceFeedback(event.target, strings().checkoutFlow.practice.manualEntry);
-  });
-}
+panel.addEventListener('paste', (event) => guardPracticeInsert(event, event.clipboardData?.getData('text')));
 
 panel.addEventListener('change', (event) => {
   const draft = activeCheckout();
@@ -417,8 +418,10 @@ panel.addEventListener('cancel', (event) => {
   }
 });
 panel.addEventListener('close', () => {
+  if (panel.open) return;
   state.panel = null;
   state.checkout = null;
+  panel.replaceChildren();
   returnFocus?.focus({ preventScroll: true });
 });
 

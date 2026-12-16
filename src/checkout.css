@@ -70,7 +70,10 @@
 .practice-field label { font-size: .8rem; font-weight: 780; }
 .practice-example { color: var(--muted); font-size: .75rem; overflow-wrap: anywhere; }
 .practice-example b { color: var(--ink); font-variant-numeric: tabular-nums; }
-.practice-field input { width: 100%; min-height: 39px; padding: 6px 9px; border: 1px solid var(--line); border-radius: var(--button-radius); background: var(--surface); color: var(--ink); font-size: 1rem; }
+.practice-control { display: flex; min-width: 0; }
+.practice-prefix { display: flex; flex: none; align-items: center; padding-inline: 9px; border: 1px solid var(--line); border-inline-end: 0; border-radius: var(--button-radius) 0 0 var(--button-radius); background: var(--paper); color: var(--muted); font-weight: 750; }
+.practice-field input { width: 100%; min-width: 0; min-height: 39px; padding: 6px 9px; border: 1px solid var(--line); border-radius: var(--button-radius); background: var(--surface); color: var(--ink); font-size: 1rem; }
+.practice-prefix + input { border-radius: 0 var(--button-radius) var(--button-radius) 0; }
 .practice-field input[data-complete='true'] { border-color: var(--focus); background: var(--paper); }
 .practice-field input[aria-invalid='true'] { border-color: #c84657; }
 .practice-error { color: var(--ink); font-size: .75rem; font-weight: 700; }

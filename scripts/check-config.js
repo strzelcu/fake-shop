@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { JSON_SCHEMA, load } from 'js-yaml';
+import { normalizePracticeValue, practiceFields, validPracticeValue } from '../src/practice-fields.js';
 
 const languages = ['en', 'pl'];
 const root = new URL('../', import.meta.url);
@@ -13,6 +14,15 @@ function check(condition, message) {
 
 function text(value, field) {
   check(typeof value === 'string' && value.trim(), `${field} needs text`);
+}
+
+function practiceExample(field, value, path) {
+  text(value, path);
+  check(Object.hasOwn(practiceFields, field), `Unknown practice field at ${path}`);
+  const { prefix } = practiceFields[field];
+  if (prefix) check(value.startsWith(prefix), `${path} must have the practice prefix ${prefix}`);
+  const normalized = normalizePracticeValue(field, value);
+  check(normalized !== null && validPracticeValue(field, normalized), `${path} must show a valid example`);
 }
 
 function uniqueById(items, file) {
@@ -52,21 +62,19 @@ try {
   text(store.siteName, 'store.siteName');
   text(store.revealTitle, 'store.revealTitle');
 
-  text(sampleProfile.email, 'checkout.sampleProfile.email');
-  text(sampleProfile.postalCode, 'checkout.sampleProfile.postalCode');
+  practiceExample('email', sampleProfile.email, 'checkout.sampleProfile.email');
+  practiceExample('postalCode', sampleProfile.postalCode, 'checkout.sampleProfile.postalCode');
   for (const lang of languages) {
-    for (const field of ['name', 'street', 'city']) text(sampleProfile[lang]?.[field], `checkout.sampleProfile.${lang}.${field}`);
+    for (const field of ['name', 'street', 'city']) practiceExample(field, sampleProfile[lang]?.[field], `checkout.sampleProfile.${lang}.${field}`);
   }
   const shipping = Object.entries(shippingFees);
   check(shipping.length > 0, 'checkout.yaml needs at least one delivery method');
   for (const [id, fee] of shipping) {
     check(slug.test(id) && Number.isFinite(fee) && fee >= 0, `Invalid delivery fee for ${id}`);
   }
-  check(typeof samplePayments.card.number === 'string' && /^0000\d{12}$/.test(samplePayments.card.number), 'The practice card number must have 16 digits starting with 0000');
-  check(typeof samplePayments.card.expiration === 'string' && /^00\d{2}$/.test(samplePayments.card.expiration), 'The practice expiration must start with the fictional month 00');
-  check(samplePayments.card.verification === '000', 'The practice card code must be the string 000');
-  check(typeof samplePayments.mobile.mobileCode === 'string' && /^\d{6}$/.test(samplePayments.mobile.mobileCode), 'The practice wallet code must be a six-digit string');
-  text(samplePayments.transfer.transferReference, 'checkout.samplePayments.transfer.transferReference');
+  for (const [method, fields] of Object.entries({ card: ['number', 'expiration', 'verification'], mobile: ['mobileCode'], transfer: ['transferReference'] })) {
+    for (const field of fields) practiceExample(field, samplePayments[method]?.[field], `checkout.samplePayments.${method}.${field}`);
+  }
 
   for (const [id, image] of Object.entries(images)) {
     check(/^images\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_.-]+\.(?:webp|avif|png|jpe?g)$/i.test(image.src), `${id} must use a local path in public/images`);

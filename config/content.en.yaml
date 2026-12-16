@@ -59,11 +59,21 @@ checkoutFlow:
     processing: Processing payment
   profileHeading: Contact and address
   practice:
-    addressHint: Type the fictional address shown beside the fields.
-    paymentHint: Type the practice payment details shown beside the fields.
+    addressHint: Enter fictional delivery details. For email, use a .test address or a domain such as example.com.
+    paymentHint: Enter your own practice details. The prefix next to the number is fixed.
     sample: Example
-    mismatch: Enter the value shown in the example.
-    manualEntry: Type the value shown in the example.
+    formats:
+      name: Enter a full name.
+      street: Enter a street and building number.
+      postalCode: Enter five digits or use the format 00-000.
+      city: Enter a town or city.
+      email: Use a .test, example.com, example.net or example.org email address.
+      holder: Enter a fictional full name.
+      number: Enter 12 digits after the fixed 0000 prefix.
+      expiration: Enter a valid month and a two-digit year as MM/YY or MMYY.
+      verification: Enter three or four digits.
+      mobileCode: Enter four digits for the practice code.
+      transferReference: Enter 4 to 10 characters using letters A–Z or digits.
     fields:
       name: Full name
       street: Street and number
@@ -72,7 +82,7 @@ checkoutFlow:
       email: Email address
       holder: Name on the practice card
       number: Practice card number
-      expiration: Expiration (MMYY)
+      expiration: Expiration (MM/YY)
       verification: Practice card code
       mobileCode: Practice wallet code
       transferReference: Practice transfer reference
@@ -92,7 +102,7 @@ checkoutFlow:
       description: Enter the card details to approve payment.
     mobile:
       name: Mobile payment code
-      description: Enter a six-digit code from your wallet.
+      description: Enter a four-digit practice code.
     transfer:
       name: Bank transfer
       description: Enter the transfer reference to approve it.

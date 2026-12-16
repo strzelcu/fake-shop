@@ -13,10 +13,10 @@ sampleProfile:
 samplePayments:
   card:
     number: '0000111122223333'
-    expiration: '0031'
+    expiration: '12/31'
     verification: '000'
   mobile:
-    mobileCode: '482715'
+    mobileCode: TEST-4827
   transfer:
     transferReference: TEST-4318
 
