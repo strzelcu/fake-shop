@@ -1,0 +1,65 @@
+locale: en-GB
+pageDescription: An interactive storefront for learning to spot shopping scams.
+skip: Skip to products
+training: Scam awareness demo
+appearance: Storefront
+appearanceLabel: Choose a storefront design
+language: Language
+shop: Shop
+deals: Deals
+guide: Scam guide
+navigation: Main navigation
+search: Search
+bag: Bag
+bagLabel: 'Shopping bag ({count})'
+heroUpTo: Up to
+heroOff: off
+catalog: Popular picks
+dealsHeading: Top deals
+all: All products
+filterLabel: Product categories
+noProducts: No products in this category.
+view: 'View {product}'
+add: 'Add {product} to bag'
+addDetails: Add to bag
+added: 'Added to your bag · {product}'
+originalPrice: Listed original price
+salePrice: Sale price
+close: Close
+searchPlaceholder: Search products or categories
+searchEmpty: No matching products. Try another search.
+cartTitle: Your bag
+cartEmpty: Your bag is empty.
+keepShopping: Keep shopping
+quantity: 'Quantity for {product}'
+increase: 'Increase quantity of {product}'
+decrease: 'Decrease quantity of {product}'
+remove: 'Remove {product}'
+subtotal: Subtotal
+checkout: Continue to checkout
+checkoutTitle: Demo checkout
+checkoutDescription: Confirm the demo order to see what happens. This checkout uses no payment or personal information.
+confirm: Simulate payment
+backToBag: Back to bag
+revealIntro: This was a simulation. No money or personal information changed hands.
+revealExplanation: In a real scam, the seller could take your payment, disappear and never ship the order.
+revealHeading: What were the warning signs?
+returnToShop: Back to the shop
+learnMore: Read the scam guide
+guideTitle: How to spot a fake shop
+guideIntroduction: A polished storefront can make an offer feel convincing. Take a moment to check the price, the seller and your payment protections.
+signs:
+  price:
+    title: Unusually steep discounts
+    text: Compare the price with established retailers. A huge discount from a seller you’ve never heard of deserves a closer look.
+  urgency:
+    title: Pressure to buy quickly
+    text: Flash sales and “last chance” messages can push you to pay before you’ve checked who is selling.
+  seller:
+    title: A seller you can’t verify
+    text: Check for a real company name, contact details, a return policy and independent reviews before you pay.
+recoveryTitle: Already paid a suspicious seller?
+recovery: Contact your bank or payment provider promptly. Keep receipts, messages and screenshots, and report the shop to your local fraud reporting service.
+guidePrompt: Know the signs before you pay.
+footer: Educational simulation · No real purchases
+removeLabel: Remove

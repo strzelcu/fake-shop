@@ -1,0 +1,52 @@
+district-hero:
+  src: images/district-hero.webp
+  en: Lavender over-ear headphones floating over a violet studio backdrop
+  pl: Lawendowe słuchawki nauszne unoszące się na fioletowym tle
+headphones:
+  src: images/headphones.webp
+  en: Lavender over-ear headphones on a pale violet background
+  pl: Lawendowe słuchawki nauszne na jasnofioletowym tle
+sneakers:
+  src: images/sneakers.webp
+  en: Cream and burgundy low-top sneaker
+  pl: Kremowo-bordowy niski but sportowy
+smartphone:
+  src: images/smartphone.webp
+  en: Front and back of a graphite smartphone
+  pl: Przód i tył grafitowego smartfona
+console:
+  src: images/console.webp
+  en: Handheld console with a colorful screen
+  pl: Przenośna konsola do gier z kolorowym ekranem
+watch:
+  src: images/watch.webp
+  en: Graphite smartwatch with a dark strap
+  pl: Grafitowy smartwatch z ciemnym paskiem
+earbuds:
+  src: images/earbuds.webp
+  en: White wireless earbuds beside their open charging case
+  pl: Białe słuchawki bezprzewodowe obok otwartego etui ładującego
+camera:
+  src: images/camera.webp
+  en: Cream and olive instant camera
+  pl: Kremowo-oliwkowy aparat natychmiastowy
+vacuum:
+  src: images/vacuum.webp
+  en: Round black robot vacuum
+  pl: Okrągły czarny robot sprzątający
+skincare:
+  src: images/skincare.webp
+  en: Serum bottle, face cream jar and cleanser tube on a rose backdrop
+  pl: Butelka serum, słoiczek kremu i tubka żelu na różowym tle
+espresso:
+  src: images/espresso.webp
+  en: Stainless steel espresso machine with a small cup
+  pl: Stalowy ekspres ciśnieniowy z małą filiżanką
+jacket:
+  src: images/jacket.webp
+  en: Forest green quilted puffer jacket
+  pl: Pikowana kurtka puchowa w kolorze ciemnej zieleni
+backpack:
+  src: images/backpack.webp
+  en: Tan travel backpack with dark buckles
+  pl: Beżowy plecak podróżny z ciemnymi klamrami

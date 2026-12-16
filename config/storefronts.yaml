@@ -1,0 +1,180 @@
+- id: district
+  name: Drop District
+  wordmark: dropdistrict.
+  layout: district
+  mark: bolt
+  featured: [headphones, sneakers, smartphone, console]
+  hero:
+    image: district-hero
+    en:
+      label: Flash drop
+      title: [Big deals., Small prices.]
+      description: The tech and trends you want, at prices you won’t see anywhere else.
+      action: Shop the drop
+    pl:
+      label: Błyskawiczna wyprzedaż
+      title: [Wielkie okazje., Małe ceny.]
+      description: Popularna elektronika i najnowsze trendy w cenach, których nie znajdziesz nigdzie indziej.
+      action: Zobacz okazje
+- id: pixel
+  name: Pixel Supply
+  wordmark: PIXEL SUPPLY
+  layout: pixel
+  mark: chip
+  featured: [smartphone, watch, console, headphones]
+  hero:
+    image: smartphone
+    en:
+      label: Stock clearance
+      title: [Upgrade., Pay less.]
+      description: Premium phones and connected gear in a limited clearance drop.
+      action: Explore tech
+    pl:
+      label: Czyszczenie magazynu
+      title: [Nowszy sprzęt., Niższe ceny.]
+      description: Smartfony z wyższej półki i inteligentne gadżety w krótkiej wyprzedaży.
+      action: Zobacz elektronikę
+- id: sole
+  name: Sole Rush
+  wordmark: SOLE / RUSH
+  layout: sole
+  mark: arrowUpRight
+  featured: [sneakers, backpack, jacket, watch]
+  hero:
+    image: sneakers
+    en:
+      label: Limited sizes
+      title: [Fresh kicks., Fast drop.]
+      description: Classic court sneakers and streetwear staples at outlet prices.
+      action: Shop streetwear
+    pl:
+      label: Ostatnie rozmiary
+      title: [Nowe buty., Krótka okazja.]
+      description: Klasyczne sneakersy i streetwearowe hity w cenach outletowych.
+      action: Zobacz streetwear
+- id: studio
+  name: Studio Still
+  wordmark: Studio Still
+  layout: studio
+  mark: aperture
+  featured: [camera, headphones, earbuds, backpack]
+  hero:
+    image: camera
+    en:
+      label: Weekend sale
+      title: [Make it, a moment.]
+      description: Instant cameras and easy-to-carry gear for the things you’ll want to keep.
+      action: Explore the collection
+    pl:
+      label: Weekendowa wyprzedaż
+      title: [Zatrzymaj, tę chwilę.]
+      description: Aparaty natychmiastowe i poręczne akcesoria do utrwalania ważnych chwil.
+      action: Zobacz kolekcję
+- id: volt
+  name: Volt Audio
+  wordmark: VOLT AUDIO
+  layout: volt
+  mark: sound
+  featured: [earbuds, headphones, watch, smartphone]
+  hero:
+    image: earbuds
+    en:
+      label: One-day audio sale
+      title: [Turn it up., Spend less.]
+      description: Wireless audio for morning commutes, late nights and everything in between.
+      action: Shop audio
+    pl:
+      label: Jednodniowa wyprzedaż audio
+      title: [Podkręć dźwięk., Obniż koszty.]
+      description: Bezprzewodowe słuchawki na dojazdy, treningi i długie wieczory.
+      action: Zobacz sprzęt audio
+- id: petal
+  name: Petal & Co.
+  wordmark: Petal & Co.
+  layout: petal
+  mark: flower
+  featured: [skincare, camera, earbuds, espresso]
+  hero:
+    image: skincare
+    en:
+      label: Beauty drop
+      title: [A little, everyday glow.]
+      description: A three-step skincare routine at a limited bundle price.
+      action: Shop beauty
+    pl:
+      label: Promocja na kosmetyki
+      title: [Odrobina blasku, na co dzień.]
+      description: Trzy kroki codziennej pielęgnacji w zestawie dostępnym przez krótki czas.
+      action: Zobacz kosmetyki
+- id: arcade
+  name: Arcade Relay
+  wordmark: ARCADE RELAY
+  layout: arcade
+  mark: controller
+  featured: [console, headphones, smartphone, earbuds]
+  hero:
+    image: console
+    en:
+      label: Limited power-up sale
+      title: [Play more., Pay less.]
+      description: Portable consoles and gaming gear at prices worth a second look.
+      action: Browse gaming
+    pl:
+      label: Limitowana promocja gamingowa
+      title: [Graj więcej., Płać mniej.]
+      description: Przenośne konsole i sprzęt do gier w wyjątkowo niskich cenach.
+      action: Zobacz sprzęt do gier
+- id: summit
+  name: Summit Goods
+  wordmark: SUMMIT GOODS
+  layout: summit
+  mark: mountain
+  featured: [jacket, backpack, watch, sneakers]
+  hero:
+    image: jacket
+    en:
+      label: End-of-season sale
+      title: [Go further., Pack lighter.]
+      description: Cold-weather layers and travel essentials at end-of-season prices.
+      action: Shop outdoor gear
+    pl:
+      label: Wyprzedaż końca sezonu
+      title: [Rusz dalej., Pakuj lżej.]
+      description: Ciepła odzież i akcesoria podróżne w cenach z końca sezonu.
+      action: Zobacz sprzęt na wyprawę
+- id: sunday
+  name: Sunday Home
+  wordmark: Sunday Home
+  layout: sunday
+  mark: cup
+  featured: [espresso, vacuum, skincare, camera]
+  hero:
+    image: espresso
+    en:
+      label: Home edit on sale
+      title: [Better mornings, begin at home.]
+      description: Coffee, clean floors and small comforts, all in this week’s home sale.
+      action: Shop home essentials
+    pl:
+      label: Promocja na sprzęt do domu
+      title: [Dobry poranek, zaczyna się w domu.]
+      description: Dobra kawa, czysta podłoga i drobne przyjemności w domowej wyprzedaży tygodnia.
+      action: Zobacz ofertę dla domu
+- id: good-finds
+  name: Good Finds
+  wordmark: good finds!
+  layout: market
+  mark: spark
+  featured: [backpack, vacuum, watch, sneakers]
+  hero:
+    image: backpack
+    en:
+      label: Today’s top deals
+      title: [Good finds., Gone fast.]
+      description: Everyday favorites at special prices for a short time.
+      action: Find a deal
+    pl:
+      label: Najlepsze okazje dnia
+      title: [Dobre okazje, szybko znikają.]
+      description: Popularne produkty na co dzień w specjalnych cenach przez krótki czas.
+      action: Znajdź okazję

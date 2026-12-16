@@ -1,0 +1,140 @@
+categories:
+  tech: { en: Tech, pl: Elektronika }
+  audio: { en: Audio, pl: Audio }
+  gaming: { en: Gaming, pl: Gaming }
+  style: { en: Style, pl: Moda }
+  home: { en: Home & living, pl: Dom i styl życia }
+
+products:
+  - id: headphones
+    category: audio
+    image: headphones
+    price: 149
+    compareAt: 599
+    en:
+      name: StudioBeat Headphones
+      description: Over-ear wireless headphones with cushioned ear cups and active noise cancellation.
+    pl:
+      name: Słuchawki StudioBeat
+      description: Bezprzewodowe słuchawki nauszne z miękkimi poduszkami i aktywną redukcją hałasu.
+  - id: sneakers
+    category: style
+    image: sneakers
+    price: 129
+    compareAt: 399
+    en:
+      name: Court Classic Sneakers
+      description: Low-top court trainers in cream and burgundy with a textured rubber sole.
+    pl:
+      name: Sneakersy Court Classic
+      description: Niskie sneakersy w kremowo-bordowej kolorystyce z profilowaną gumową podeszwą.
+  - id: smartphone
+    category: tech
+    image: smartphone
+    price: 899
+    compareAt: 2499
+    en:
+      name: Apex X Smartphone
+      description: A slim smartphone with a 6.7-inch OLED display, dual rear cameras and 256 GB of storage.
+    pl:
+      name: Smartfon Apex X
+      description: Smukły smartfon z ekranem OLED o przekątnej 6,7 cala, podwójnym aparatem i pamięcią 256 GB.
+  - id: console
+    category: gaming
+    image: console
+    price: 349
+    compareAt: 999
+    en:
+      name: PocketPlay Handheld
+      description: A portable gaming console with a bright wide screen, full-size controls and USB-C charging.
+    pl:
+      name: Konsola PocketPlay
+      description: Przenośna konsola do gier z jasnym panoramicznym ekranem, pełnowymiarowymi przyciskami i ładowaniem USB-C.
+  - id: watch
+    category: tech
+    image: watch
+    price: 159
+    compareAt: 549
+    en:
+      name: Pulse S Smartwatch
+      description: A lightweight smartwatch with a woven strap, activity tracking and phone notifications.
+    pl:
+      name: Smartwatch Pulse S
+      description: Lekki smartwatch z plecionym paskiem, pomiarem aktywności i powiadomieniami z telefonu.
+  - id: earbuds
+    category: audio
+    image: earbuds
+    price: 79
+    compareAt: 269
+    en:
+      name: Airloop Wireless Earbuds
+      description: Compact Bluetooth earbuds with touch controls and a pocket-sized charging case.
+    pl:
+      name: Słuchawki bezprzewodowe Airloop
+      description: Kompaktowe słuchawki Bluetooth ze sterowaniem dotykowym i kieszonkowym etui ładującym.
+  - id: camera
+    category: tech
+    image: camera
+    price: 119
+    compareAt: 379
+    en:
+      name: Snap Mini Instant Camera
+      description: An instant camera with a built-in flash that prints small photos straight from the camera.
+    pl:
+      name: Aparat natychmiastowy Snap Mini
+      description: Aparat z wbudowaną lampą błyskową, który od razu drukuje małe zdjęcia.
+  - id: vacuum
+    category: home
+    image: vacuum
+    price: 449
+    compareAt: 1399
+    en:
+      name: Sweep S Robot Vacuum
+      description: A compact robot vacuum with room mapping and a low profile for cleaning under furniture.
+    pl:
+      name: Robot sprzątający Sweep S
+      description: Kompaktowy odkurzacz z mapowaniem pomieszczeń i niską obudową, która mieści się pod meblami.
+  - id: skincare
+    category: style
+    image: skincare
+    price: 69
+    compareAt: 219
+    en:
+      name: Daily Glow Skincare Set
+      description: A three-piece skincare set with a gentle cleanser, hydrating serum and face cream.
+    pl:
+      name: Zestaw pielęgnacyjny Daily Glow
+      description: Zestaw z delikatnym żelem do mycia twarzy, nawilżającym serum i kremem.
+  - id: espresso
+    category: home
+    image: espresso
+    price: 379
+    compareAt: 1199
+    en:
+      name: Crema Mini Espresso Machine
+      description: A countertop espresso machine with a stainless steel body and a steam wand for milk.
+    pl:
+      name: Ekspres Crema Mini
+      description: Kompaktowy ekspres ciśnieniowy ze stalową obudową i dyszą do spieniania mleka.
+  - id: jacket
+    category: style
+    image: jacket
+    price: 169
+    compareAt: 579
+    en:
+      name: Ridge Puffer Jacket
+      description: A lightweight quilted jacket with an insulated lining and two zipped pockets.
+    pl:
+      name: Kurtka puchowa Ridge
+      description: Lekka pikowana kurtka z ociepleniem i dwiema kieszeniami na zamek.
+  - id: backpack
+    category: style
+    image: backpack
+    price: 99
+    compareAt: 329
+    en:
+      name: Roam 24 Travel Backpack
+      description: A 24-litre travel backpack with a padded laptop sleeve and quick-access outside pocket.
+    pl:
+      name: Plecak podróżny Roam 24
+      description: Plecak podróżny o pojemności 24 litrów z wyściełaną przegrodą na laptopa i kieszenią zewnętrzną.

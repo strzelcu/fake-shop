@@ -1,0 +1,65 @@
+locale: pl-PL
+pageDescription: Interaktywny sklep, w którym nauczysz się rozpoznawać oszustwa zakupowe.
+skip: Przejdź do produktów
+training: Symulacja edukacyjna
+appearance: Wygląd sklepu
+appearanceLabel: Wybierz wygląd sklepu
+language: Język
+shop: Sklep
+deals: Okazje
+guide: Poradnik
+navigation: Nawigacja główna
+search: Szukaj
+bag: Koszyk
+bagLabel: 'Koszyk ({count})'
+heroUpTo: Aż do
+heroOff: rabatu
+catalog: Popularne produkty
+dealsHeading: Najlepsze okazje
+all: Wszystkie
+filterLabel: Kategorie produktów
+noProducts: W tej kategorii nie ma produktów.
+view: 'Zobacz produkt {product}'
+add: 'Dodaj do koszyka: {product}'
+addDetails: Dodaj do koszyka
+added: 'Dodano do koszyka · {product}'
+originalPrice: Podana cena przed obniżką
+salePrice: Cena promocyjna
+close: Zamknij
+searchPlaceholder: Szukaj produktów lub kategorii
+searchEmpty: Nie znaleziono produktów. Spróbuj wpisać coś innego.
+cartTitle: Twój koszyk
+cartEmpty: Twój koszyk jest pusty.
+keepShopping: Wróć do zakupów
+quantity: 'Liczba sztuk: {product}'
+increase: 'Zwiększ liczbę sztuk: {product}'
+decrease: 'Zmniejsz liczbę sztuk: {product}'
+remove: 'Usuń z koszyka: {product}'
+subtotal: Suma
+checkout: Przejdź do zamówienia
+checkoutTitle: Zamówienie demonstracyjne
+checkoutDescription: Potwierdź zamówienie, aby zobaczyć, co się stanie. W tej symulacji nie podajesz danych osobowych ani danych płatniczych.
+confirm: Symuluj płatność
+backToBag: Wróć do koszyka
+revealIntro: To była symulacja. Żadne pieniądze ani dane osobowe nie zostały przekazane.
+revealExplanation: W prawdziwym oszustwie sprzedawca mógłby zabrać pieniądze, zniknąć i nigdy nie wysłać zamówienia.
+revealHeading: Jakie były sygnały ostrzegawcze?
+returnToShop: Wróć do sklepu
+learnMore: Przeczytaj poradnik
+guideTitle: Jak rozpoznać fałszywy sklep
+guideIntroduction: Profesjonalnie wyglądający sklep może budzić zaufanie. Poświęć chwilę na sprawdzenie ceny, sprzedawcy i zabezpieczeń płatności.
+signs:
+  price:
+    title: Podejrzanie duże rabaty
+    text: Porównaj cenę w znanych sklepach. Ogromny rabat u nieznanego sprzedawcy warto dokładnie sprawdzić.
+  urgency:
+    title: Presja na szybki zakup
+    text: Błyskawiczna wyprzedaż i komunikaty typu „ostatnia szansa” mogą skłonić Cię do zapłaty, zanim sprawdzisz sprzedawcę.
+  seller:
+    title: Brak wiarygodnych danych sprzedawcy
+    text: Przed zapłatą sprawdź nazwę firmy, dane kontaktowe, zasady zwrotów i niezależne opinie.
+recoveryTitle: Podejrzewasz oszustwo po zapłacie?
+recovery: Jak najszybciej skontaktuj się z bankiem lub dostawcą płatności. Zachowaj potwierdzenia, wiadomości i zrzuty ekranu, a następnie zgłoś sprawę odpowiednim służbom.
+guidePrompt: Sprawdź sygnały ostrzegawcze przed zapłatą.
+footer: Symulacja edukacyjna · Bez prawdziwych zakupów
+removeLabel: Usuń
