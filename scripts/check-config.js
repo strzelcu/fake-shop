@@ -40,7 +40,7 @@ try {
   const looks = yaml('storefronts');
   const { products, categories } = yaml('products');
   const images = yaml('images');
-  const { sampleProfile, shippingFees } = yaml('checkout');
+  const { sampleProfile, samplePayments, shippingFees } = yaml('checkout');
   const translations = languages.map((language) => yaml(`content.${language}`));
   const lookIds = uniqueById(looks, 'storefronts.yaml');
   const productIds = uniqueById(products, 'products.yaml');
@@ -53,6 +53,7 @@ try {
   text(store.revealTitle, 'store.revealTitle');
 
   text(sampleProfile.email, 'checkout.sampleProfile.email');
+  text(sampleProfile.postalCode, 'checkout.sampleProfile.postalCode');
   for (const lang of languages) {
     for (const field of ['name', 'street', 'city']) text(sampleProfile[lang]?.[field], `checkout.sampleProfile.${lang}.${field}`);
   }
@@ -61,6 +62,11 @@ try {
   for (const [id, fee] of shipping) {
     check(slug.test(id) && Number.isFinite(fee) && fee >= 0, `Invalid delivery fee for ${id}`);
   }
+  check(typeof samplePayments.card.number === 'string' && /^0000\d{12}$/.test(samplePayments.card.number), 'The practice card number must have 16 digits starting with 0000');
+  check(typeof samplePayments.card.expiration === 'string' && /^00\d{2}$/.test(samplePayments.card.expiration), 'The practice expiration must start with the fictional month 00');
+  check(samplePayments.card.verification === '000', 'The practice card code must be the string 000');
+  check(typeof samplePayments.mobile.mobileCode === 'string' && /^\d{6}$/.test(samplePayments.mobile.mobileCode), 'The practice wallet code must be a six-digit string');
+  text(samplePayments.transfer.transferReference, 'checkout.samplePayments.transfer.transferReference');
 
   for (const [id, image] of Object.entries(images)) {
     check(/^images\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_.-]+\.(?:webp|avif|png|jpe?g)$/i.test(image.src), `${id} must use a local path in public/images`);

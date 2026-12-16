@@ -2,9 +2,9 @@
 
 [Live demo / Wersja online](https://strzelcu.github.io/fake-shop/)
 
-Fake Shop is a bilingual shopping-scam simulator. The browser assigns one fictional storefront at the start of the session and keeps it when you reload or change language. After payment approval, **Scammed** explains the warning signs in the chosen storefront and shows that its design, product images and copy were generated with AI in a few minutes. Checkout uses built-in test details and runs entirely in the browser.
+Fake Shop is a bilingual shopping-scam simulator. The browser assigns one fictional storefront at the start of the session and keeps it when you reload or change language. During checkout, type the displayed fictional address and the sample details for the selected payment method. After payment approval, **Scammed** explains the warning signs in the chosen storefront and shows that its design, product images and copy were generated with AI in a few minutes. The exercise accepts only the displayed sample values and runs entirely in the browser.
 
-Fake Shop to dwujęzyczna symulacja oszustwa zakupowego. Przeglądarka wybiera jeden wygląd fikcyjnego sklepu na początku sesji i zachowuje go po odświeżeniu lub zmianie języka. Po zatwierdzeniu płatności ekran **Scammed** omawia sygnały ostrzegawcze z odwiedzonego sklepu i ujawnia, że jego wygląd, zdjęcia i teksty powstały z pomocą AI w kilka minut. Zamówienie korzysta z gotowych danych testowych i przebiega w całości w przeglądarce.
+Fake Shop to dwujęzyczna symulacja oszustwa zakupowego. Przeglądarka wybiera jeden wygląd fikcyjnego sklepu na początku sesji i zachowuje go po odświeżeniu lub zmianie języka. Podczas zakupów uczestnik przepisuje podany fikcyjny adres i dane wybranej metody płatności. Po zatwierdzeniu płatności ekran **Scammed** omawia sygnały ostrzegawcze z odwiedzonego sklepu i ujawnia, że jego wygląd, zdjęcia i teksty powstały z pomocą AI w kilka minut. Ćwiczenie przyjmuje wyłącznie pokazane dane ze wzoru i przebiega w całości w przeglądarce.
 
 ## Run locally / Uruchomienie lokalne
 
@@ -31,7 +31,7 @@ Each push to `main` builds and deploys `dist/` to `/fake-shop/` through GitHub A
 | `config/products.yaml` | Product names, categories, descriptions, prices and image IDs / Nazwy produktów, kategorie, opisy, ceny i identyfikatory zdjęć |
 | `config/images.yaml` | Image paths and alt text in both languages / Ścieżki obrazów i opisy alternatywne w obu językach |
 | `config/content.en.yaml`, `config/content.pl.yaml` | Navigation, cart, checkout and scam lesson text / Teksty nawigacji, koszyka, zamówienia i poradnika |
-| `config/checkout.yaml` | Sample delivery profile and delivery fees / Przykładowy profil dostawy i koszty dostawy |
+| `config/checkout.yaml` | Fictional address and payment examples, delivery fees / Fikcyjne dane adresowe i płatnicze oraz koszty dostawy |
 | `config/store.yaml` | Fallback storefront and language, currency and reveal title / Zapasowy wygląd sklepu, domyślny język, waluta oraz tytuł ekranu oszustwa |
 
 Place new images in `public/images/` and reference their IDs from the catalog or storefront YAML. Rebuild after editing the files. Prices are illustrative and use PLN in both languages. The starter photos and product brands are fictional.

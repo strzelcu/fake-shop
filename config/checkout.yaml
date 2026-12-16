@@ -1,13 +1,24 @@
 sampleProfile:
   email: alex@example.test
+  postalCode: '00-000'
   en:
     name: Alex Nowak
     street: 12 Market Street
-    city: 00-000 Nowe Miasto
+    city: Nowe Miasto
   pl:
     name: Aleks Nowak
     street: ul. Rynkowa 12
-    city: 00-000 Nowe Miasto
+    city: Nowe Miasto
+
+samplePayments:
+  card:
+    number: '0000111122223333'
+    expiration: '0031'
+    verification: '000'
+  mobile:
+    mobileCode: '482715'
+  transfer:
+    transferReference: TEST-4318
 
 shippingFees:
   courier: 14.99

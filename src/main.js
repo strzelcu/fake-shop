@@ -9,7 +9,7 @@ import './styles.css';
 import './checkout.css';
 import './looks.css';
 import { categories, checkout, content, looks, productById, products, store } from './config.js';
-import { canContinueCheckout, checkoutAmounts, checkoutSteps, checkoutView } from './checkout-view.js';
+import { canContinueCheckout, checkoutAmounts, checkoutPractice, checkoutSteps, checkoutView } from './checkout-view.js';
 import { icon } from './icons.js';
 import {
   cartView, catalogView, discount, escape, guideView, interpolate, merchantView,
@@ -219,7 +219,7 @@ function closePanel() {
 
 function startCheckout() {
   if (!state.cart.size) return;
-  state.checkout ??= { step: 'delivery', profileLoaded: false, shipping: null, method: null, instrumentLoaded: false };
+  state.checkout ??= { step: 'delivery', addressProgress: {}, shipping: null, method: null, paymentProgress: {} };
   openPanel('checkout');
 }
 
@@ -232,7 +232,7 @@ function refreshCheckout(focus) {
 
 function nextCheckoutStep() {
   const draft = activeCheckout();
-  if (!draft || !canContinueCheckout(draft)) return;
+  if (!draft || !canContinueCheckout(draft, state.lang)) return;
   const next = checkoutSteps[checkoutSteps.indexOf(draft.step) + 1];
   if (!next) return;
   draft.step = next;
@@ -247,14 +247,14 @@ function previousCheckoutStep() {
     openPanel('cart');
     return;
   }
+  if (draft.step === 'authorize') draft.paymentProgress = {};
   draft.step = previous;
-  draft.instrumentLoaded = false;
   openPanel('checkout');
 }
 
 function approveCheckout() {
   const draft = activeCheckout();
-  if (draft?.step !== 'authorize' || !canContinueCheckout(draft) || !state.cart.size) return;
+  if (draft?.step !== 'authorize' || !canContinueCheckout(draft, state.lang) || !state.cart.size) return;
   const { total } = checkoutAmounts(subtotal(), draft.shipping);
   const { product } = cartItems().reduce((largest, item) => discount(item.product) > discount(largest.product) ? item : largest);
   const report = { product, amount: total, look: state.look, method: draft.method, merchantViewed: state.merchantViewed };
@@ -267,7 +267,44 @@ function approveCheckout() {
     state.merchantViewed = false;
     updateBag();
     openPanel('reveal', report);
-  }, 750);
+  }, 1400);
+}
+
+function practiceField(input) {
+  if (!(input instanceof HTMLInputElement)) return null;
+  const field = input.dataset.practiceField;
+  const draft = activeCheckout();
+  const practice = draft && checkoutPractice(draft, state.lang);
+  if (!practice || !Object.hasOwn(practice.values, field)) return null;
+  return { field, example: practice.values[field], progress: practice.progress, draft };
+}
+
+const matchesPractice = (example, value) => example.toLowerCase().startsWith(value.toLowerCase());
+
+function practiceFeedback(input, message) {
+  input.setAttribute('aria-invalid', String(Boolean(message)));
+  const status = input.closest('.practice-field').querySelector('.practice-error');
+  if (status.textContent !== message) status.textContent = message;
+}
+
+function updatePracticeInput(event) {
+  const input = event.target;
+  const practice = practiceField(input);
+  if (!practice) return;
+  const { field, example, progress, draft } = practice;
+  const matches = matchesPractice(example, input.value);
+  const deleting = event.inputType?.startsWith('delete');
+  let length = progress[field] ?? 0;
+  if (matches) length = input.value.length;
+  else if (deleting) length = input.selectionStart ?? length;
+  const value = example.slice(0, length);
+  // Keep the length of the matched example, even when a browser supplies an unsolicited value.
+  progress[field] = value.length;
+  if (input.value !== value) input.value = value;
+  input.dataset.complete = String(value === example);
+  practiceFeedback(input, matches || deleting ? '' : strings().checkoutFlow.practice.mismatch);
+  const action = draft.step === 'delivery' ? 'checkout-next' : 'checkout-approve';
+  panel.querySelector(`[data-action="${action}"]`).disabled = !canContinueCheckout(draft, state.lang);
 }
 
 function navigate(deals, destination) {
@@ -313,18 +350,6 @@ const actions = {
   checkout: startCheckout,
   'checkout-next': nextCheckoutStep,
   'checkout-back': previousCheckoutStep,
-  'checkout-profile': () => {
-    const draft = activeCheckout();
-    if (draft?.step !== 'delivery') return;
-    draft.profileLoaded = true;
-    refreshCheckout('#checkout-profile-title');
-  },
-  'checkout-instrument': () => {
-    const draft = activeCheckout();
-    if (draft?.step !== 'authorize') return;
-    draft.instrumentLoaded = true;
-    refreshCheckout('#instrument-title');
-  },
   'checkout-approve': approveCheckout,
   close: closePanel,
 };
@@ -339,7 +364,32 @@ app.addEventListener('click', (event) => {
 
 panel.addEventListener('input', (event) => {
   if (event.target.id === 'product-search') updateSearch(event.target.value);
+  else updatePracticeInput(event);
 });
+
+panel.addEventListener('beforeinput', (event) => {
+  if (!event.cancelable || !event.inputType?.startsWith('insert')) return;
+  const input = event.target;
+  const practice = practiceField(input);
+  if (!practice) return;
+  const { field, example, progress } = practice;
+  const current = example.slice(0, progress[field] ?? 0);
+  const start = input.selectionStart ?? current.length;
+  const end = input.selectionEnd ?? start;
+  const candidate = current.slice(0, start) + (event.data ?? '') + current.slice(end);
+  if (event.data === null || !matchesPractice(example, candidate)) {
+    event.preventDefault();
+    practiceFeedback(input, strings().checkoutFlow.practice.mismatch);
+  }
+});
+
+for (const type of ['paste', 'drop']) {
+  panel.addEventListener(type, (event) => {
+    if (!practiceField(event.target)) return;
+    event.preventDefault();
+    practiceFeedback(event.target, strings().checkoutFlow.practice.manualEntry);
+  });
+}
 
 panel.addEventListener('change', (event) => {
   const draft = activeCheckout();

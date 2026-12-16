@@ -58,7 +58,24 @@ checkoutFlow:
     authorize: Autoryzuj płatność
     processing: Przetwarzanie płatności
   profileHeading: Dane kontaktowe i adres
-  useProfile: Użyj tego adresu
+  practice:
+    addressHint: Przepisz fikcyjny adres ze wzorów podanych przy polach.
+    paymentHint: Przepisz dane ćwiczebne pokazane przy polach.
+    sample: Wzór
+    mismatch: Wpisz wartość zgodną ze wzorem.
+    manualEntry: Przepisz wartość ze wzoru klawiaturą.
+    fields:
+      name: Imię i nazwisko
+      street: Ulica i numer
+      postalCode: Kod pocztowy
+      city: Miejscowość
+      email: Adres e-mail
+      holder: Imię i nazwisko na karcie ćwiczebnej
+      number: Numer karty ćwiczebnej
+      expiration: Ważność (MMRR)
+      verification: Kod karty ćwiczebnej
+      mobileCode: Kod ćwiczebny z portfela
+      transferReference: Tytuł przelewu ćwiczebnego
   shippingHeading: Sposób dostawy
   shippingFee: Dostawa
   shippingPending: Wybierz sposób dostawy
@@ -72,22 +89,13 @@ checkoutFlow:
   methods:
     card:
       name: Karta płatnicza
-      description: Zapłać zapisaną kartą.
-      detailLabel: Karta z końcówką
-      detail: '•••• 4242'
-      use: Użyj zapisanej karty
+      description: Uzupełnij dane karty, aby zatwierdzić płatność.
     mobile:
       name: Mobilny kod płatności
-      description: Zapłać sześciocyfrowym kodem z portfela.
-      detailLabel: Kod z portfela
-      detail: '482 715'
-      use: Użyj dostępnego kodu
+      description: Przepisz sześciocyfrowy kod z portfela.
     transfer:
       name: Przelew bankowy
-      description: Zatwierdź przelew z zapisanego rachunku.
-      detailLabel: Rachunek bankowy
-      detail: 'Rachunek bieżący · •••• 0001'
-      use: Wybierz rachunek
+      description: Wpisz tytuł przelewu, aby go zatwierdzić.
   orderSummary: Podsumowanie zamówienia
   total: Do zapłaty
   backToBag: Wróć do koszyka

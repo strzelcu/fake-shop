@@ -58,7 +58,24 @@ checkoutFlow:
     authorize: Authorize payment
     processing: Processing payment
   profileHeading: Contact and address
-  useProfile: Use this address
+  practice:
+    addressHint: Type the fictional address shown beside the fields.
+    paymentHint: Type the practice payment details shown beside the fields.
+    sample: Example
+    mismatch: Enter the value shown in the example.
+    manualEntry: Type the value shown in the example.
+    fields:
+      name: Full name
+      street: Street and number
+      postalCode: Postal code
+      city: Town or city
+      email: Email address
+      holder: Name on the practice card
+      number: Practice card number
+      expiration: Expiration (MMYY)
+      verification: Practice card code
+      mobileCode: Practice wallet code
+      transferReference: Practice transfer reference
   shippingHeading: Delivery method
   shippingFee: Delivery
   shippingPending: Choose delivery
@@ -72,22 +89,13 @@ checkoutFlow:
   methods:
     card:
       name: Credit or debit card
-      description: Pay with a saved card.
-      detailLabel: Card ending in
-      detail: '•••• 4242'
-      use: Use saved card
+      description: Enter the card details to approve payment.
     mobile:
       name: Mobile payment code
-      description: Pay with a six-digit code from your wallet.
-      detailLabel: Wallet code
-      detail: '482 715'
-      use: Use available code
+      description: Enter a six-digit code from your wallet.
     transfer:
       name: Bank transfer
-      description: Authorize a transfer from a saved account.
-      detailLabel: Bank account
-      detail: 'Current account · •••• 0001'
-      use: Select account
+      description: Enter the transfer reference to approve it.
   orderSummary: Order summary
   total: Total to pay
   backToBag: Back to bag
