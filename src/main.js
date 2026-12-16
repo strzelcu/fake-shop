@@ -12,7 +12,7 @@ import { categories, checkout, content, looks, productById, products, store } fr
 import { canContinueCheckout, checkoutAmounts, checkoutSteps, checkoutView } from './checkout-view.js';
 import { icon } from './icons.js';
 import {
-  cartView, catalogView, discount, escape, guideView, interpolate,
+  cartView, catalogView, discount, escape, guideView, interpolate, merchantView,
   productView, revealView, searchResultsView, searchView, storefrontView,
 } from './views.js';
 
@@ -29,13 +29,29 @@ const lookById = new Map(looks.map((look) => [look.id, look]));
 const params = new URLSearchParams(location.search);
 const preferredLanguage = navigator.language.toLowerCase().split('-')[0];
 const requestedLanguage = params.get('lang');
+
+function lookForSession() {
+  const key = 'fake-shop.storefront';
+  const requested = lookById.get(params.get('look'));
+  try {
+    const saved = lookById.get(sessionStorage.getItem(key));
+    if (saved) return saved;
+    const selected = requested ?? looks[Math.floor(Math.random() * looks.length)];
+    sessionStorage.setItem(key, selected.id);
+    return selected;
+  } catch {
+    return requested ?? lookById.get(store.defaultLook);
+  }
+}
+
 const state = {
   lang: Object.hasOwn(content, requestedLanguage) ? requestedLanguage : preferredLanguage === 'pl' ? 'pl' : store.defaultLanguage,
-  look: lookById.get(params.get('look')) ?? lookById.get(store.defaultLook),
+  look: lookForSession(),
   deals: false,
   filter: 'all',
   cart: new Map(),
   checkout: null,
+  merchantViewed: false,
   panel: null,
 };
 
@@ -65,7 +81,7 @@ function renderStorefront() {
   });
   document.documentElement.lang = state.lang;
   document.documentElement.dataset.look = state.look.layout;
-  document.title = `${state.look.name} · ${store.siteName}`;
+  document.title = state.look.name;
   document.querySelector('meta[name="description"]').content = t.pageDescription;
   storefront.innerHTML = storefrontView({ ...state, t, count: cartCount(), visibleProducts: visibleProducts() }, money);
 }
@@ -86,7 +102,7 @@ function updateCatalog() {
 
 function updatePreferences() {
   const url = new URL(location.href);
-  url.searchParams.set('look', state.look.id);
+  if (url.searchParams.has('look')) url.searchParams.set('look', state.look.id);
   url.searchParams.set('lang', state.lang);
   history.replaceState(null, '', url);
   clearNotice();
@@ -98,16 +114,6 @@ function setLanguage(lang) {
   state.lang = lang;
   updatePreferences();
   document.querySelector(`.language-control [data-value="${CSS.escape(lang)}"]`).focus({ preventScroll: true });
-}
-
-function setLook(id) {
-  const look = lookById.get(id);
-  if (!look || look === state.look) return;
-  state.look = look;
-  state.filter = 'all';
-  state.deals = false;
-  updatePreferences();
-  document.querySelector('#look-select').focus({ preventScroll: true });
 }
 
 function updateBag() {
@@ -175,7 +181,8 @@ function renderPanel(detail) {
       draft: state.checkout, items: cartItems(), subtotal: subtotal(),
       shopName: state.look.name, t, lang: state.lang, money,
     }),
-    reveal: () => revealView(t, money(detail)),
+    merchant: () => merchantView(state.look.name, t, isViewingPaymentMerchant()),
+    reveal: () => revealView(detail, t, state.lang, money),
     guide: () => guideView(t),
   };
   panel.innerHTML = views[state.panel]();
@@ -195,6 +202,19 @@ function openPanel(type, detail) {
 
 function activeCheckout() {
   return state.panel === 'checkout' ? state.checkout : null;
+}
+
+function isViewingPaymentMerchant() {
+  return state.panel === 'merchant' && state.checkout?.step === 'authorize';
+}
+
+function closePanel() {
+  if (isViewingPaymentMerchant()) {
+    openPanel('checkout');
+    panel.querySelector('.provider-merchant').focus({ preventScroll: true });
+  } else {
+    panel.close();
+  }
 }
 
 function startCheckout() {
@@ -236,14 +256,17 @@ function approveCheckout() {
   const draft = activeCheckout();
   if (draft?.step !== 'authorize' || !canContinueCheckout(draft) || !state.cart.size) return;
   const { total } = checkoutAmounts(subtotal(), draft.shipping);
+  const { product } = cartItems().reduce((largest, item) => discount(item.product) > discount(largest.product) ? item : largest);
+  const report = { product, amount: total, look: state.look, method: draft.method, merchantViewed: state.merchantViewed };
   draft.step = 'processing';
   openPanel('checkout');
   setTimeout(() => {
     if (activeCheckout() !== draft) return;
     state.cart.clear();
     state.checkout = null;
+    state.merchantViewed = false;
     updateBag();
-    openPanel('reveal', total);
+    openPanel('reveal', report);
   }, 750);
 }
 
@@ -276,7 +299,13 @@ const actions = {
     addProduct(id);
   },
   search: () => openPanel('search'),
-  guide: () => openPanel('guide'),
+  merchant: () => {
+    state.merchantViewed = true;
+    openPanel('merchant');
+  },
+  guide: () => {
+    if (state.panel === 'reveal') openPanel('guide');
+  },
   cart: () => openPanel('cart'),
   increase: (id) => changeQuantity(id, 1, 'increase'),
   decrease: (id) => changeQuantity(id, -1, 'decrease'),
@@ -297,7 +326,7 @@ const actions = {
     refreshCheckout('#instrument-title');
   },
   'checkout-approve': approveCheckout,
-  close: () => panel.close(),
+  close: closePanel,
 };
 
 app.addEventListener('click', (event) => {
@@ -306,10 +335,6 @@ app.addEventListener('click', (event) => {
   if (control instanceof HTMLAnchorElement && (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)) return;
   event.preventDefault();
   actions[control.dataset.action](control.dataset.value);
-});
-
-storefront.addEventListener('change', (event) => {
-  if (event.target.id === 'look-select') setLook(event.target.value);
 });
 
 panel.addEventListener('input', (event) => {
@@ -332,11 +357,14 @@ panel.addEventListener('pointerdown', (event) => {
   pointerStartedOutside = event.target === panel;
 });
 panel.addEventListener('click', (event) => {
-  if (pointerStartedOutside && event.target === panel && activeCheckout()?.step !== 'processing') panel.close();
+  if (pointerStartedOutside && event.target === panel && activeCheckout()?.step !== 'processing') closePanel();
   pointerStartedOutside = false;
 });
 panel.addEventListener('cancel', (event) => {
-  if (activeCheckout()?.step === 'processing') event.preventDefault();
+  if (activeCheckout()?.step === 'processing' || isViewingPaymentMerchant()) {
+    event.preventDefault();
+    if (isViewingPaymentMerchant()) closePanel();
+  }
 });
 panel.addEventListener('close', () => {
   state.panel = null;

@@ -1,13 +1,13 @@
 sampleProfile:
   email: alex@example.test
   en:
-    name: Alex Example
-    street: 12 Sample Street
-    city: 00-000 Demo Town
+    name: Alex Nowak
+    street: 12 Market Street
+    city: 00-000 Nowe Miasto
   pl:
-    name: Aleks Przykład
-    street: ul. Przykładowa 12
-    city: 00-000 Miasto Testowe
+    name: Aleks Nowak
+    street: ul. Rynkowa 12
+    city: 00-000 Nowe Miasto
 
 shippingFees:
   courier: 14.99

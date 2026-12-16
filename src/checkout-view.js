@@ -57,8 +57,8 @@ function deliveryView(draft, copy, lang, money) {
   const prices = Object.fromEntries(Object.entries(checkout.shippingFees).map(([id, fee]) => [id, money(fee)]));
   return `<section class="checkout-profile" aria-labelledby="checkout-profile-title">
     <h3 id="checkout-profile-title" tabindex="-1">${escape(copy.profileHeading)}</h3>
-    ${draft.profileLoaded ? profileView(lang) : `<p>${escape(copy.profilePrompt)}</p>
-      <button type="button" class="checkout-secondary" data-action="checkout-profile">${icon('check')}${escape(copy.useProfile)}</button>`}
+    ${profileView(lang)}
+    ${draft.profileLoaded ? '' : `<button type="button" class="checkout-secondary" data-action="checkout-profile">${icon('check')}${escape(copy.useProfile)}</button>`}
   </section>
   ${choicesView({ name: 'shipping', legend: copy.shippingHeading, choices: copy.shipping, selected: draft.shipping, prices })}`;
 }
@@ -101,11 +101,11 @@ function paymentProvider(draft, shopName, amount, t) {
     <span class="checkout-tag">${icon('shield')}${escape(copy.provider)}</span>
     ${panelHeading(copy.titles[draft.step], t, !processing)}
     <dl class="provider-transaction">
-      <div><dt>${escape(copy.merchant)}</dt><dd>${escape(shopName)}</dd></div>
+      <div><dt>${escape(copy.merchant)}</dt><dd>${processing ? escape(shopName) : `<button type="button" class="provider-merchant" data-action="merchant">${escape(shopName)}</button>`}</dd></div>
       <div><dt>${escape(copy.total)}</dt><dd>${escape(amount)}</dd></div>
     </dl>
     ${processing ? `<div class="payment-processing" role="status"><span class="payment-spinner" aria-hidden="true"></span><p>${escape(copy.processing)}</p></div>` : `
-      <p class="provider-note">${escape(copy.demoNotice)}</p>
+      <p class="provider-note">${escape(copy.authorizationHint)}</p>
       <section class="provider-instrument" aria-labelledby="instrument-title">
         <span class="instrument-icon">${icon(methodIcons[draft.method])}</span>
         <div>
@@ -130,7 +130,7 @@ export function checkoutView({ draft, items, subtotal, shopName, t, lang, money 
   };
   const stage = stages[draft.step];
   return `<div class="panel-body checkout-body">
-    <span class="checkout-tag">${icon('shield')}${escape(copy.demo)}</span>
+    <span class="checkout-tag">${icon('bag')}${escape(copy.orderLabel)}</span>
     ${panelHeading(copy.titles[draft.step], t)}
     ${progressView(draft.step, copy)}
     <div class="checkout-layout">

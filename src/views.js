@@ -1,4 +1,4 @@
-import { categories, images, looks, products, store } from './config.js';
+import { categories, checkout, images, products, store } from './config.js';
 import { icon } from './icons.js';
 
 const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
@@ -22,28 +22,15 @@ function brand(look) {
 export function storefrontView({ t, lang, look, count, filter, deals, visibleProducts }, money) {
   const hero = look.hero[lang];
   const maxDiscount = Math.max(...products.map(discount));
+  const deliveryFee = Math.min(...Object.values(checkout.shippingFees));
   return `
     <a class="skip-link" href="#products">${escape(t.skip)}</a>
     <div class="utility-bar">
       <div class="shell utility-inner">
-        <div class="training-info">
-          <span class="training">${icon('shield')}${escape(t.training)}</span>
-          <span class="ai-disclosure">${escape(t.aiDisclosure)}</span>
-        </div>
-        <div class="utility-controls">
-          <label class="look-control">
-            ${icon('layers', 'look-icon')}<span>${escape(t.appearance)}</span>
-            <span class="select-wrap">
-              <select id="look-select" aria-label="${escape(t.appearanceLabel)}">
-                ${looks.map((option) => `<option value="${escape(option.id)}" ${option.id === look.id ? 'selected' : ''}>${escape(option.name)}</option>`).join('')}
-              </select>
-              ${icon('chevron')}
-            </span>
-          </label>
-          <div class="language-control" role="group" aria-label="${escape(t.language)}">
-            <button type="button" data-action="language" data-value="en" lang="en" aria-label="English" aria-pressed="${lang === 'en'}">EN</button>
-            <button type="button" data-action="language" data-value="pl" lang="pl" aria-label="Polski" aria-pressed="${lang === 'pl'}">PL</button>
-          </div>
+        <span class="shop-delivery">${icon('truck')}${escape(interpolate(t.deliveryFrom, { amount: money(deliveryFee) }))}</span>
+        <div class="language-control" role="group" aria-label="${escape(t.language)}">
+          <button type="button" data-action="language" data-value="en" lang="en" aria-label="English" aria-pressed="${lang === 'en'}">EN</button>
+          <button type="button" data-action="language" data-value="pl" lang="pl" aria-label="Polski" aria-pressed="${lang === 'pl'}">PL</button>
         </div>
       </div>
     </div>
@@ -53,7 +40,7 @@ export function storefrontView({ t, lang, look, count, filter, deals, visiblePro
         <nav class="main-nav" aria-label="${escape(t.navigation)}">
           <a href="#shop" data-action="shop" ${!deals ? 'aria-current="true"' : ''}>${escape(t.shop)}</a>
           <a href="#products" data-action="deals" ${deals ? 'aria-current="true"' : ''}>${escape(t.deals)}</a>
-          <button type="button" data-action="guide">${escape(t.guide)}</button>
+          <button type="button" data-action="merchant">${escape(t.storeInfo.contact)}</button>
         </nav>
         <div class="shop-tools">
           <button type="button" class="icon-button search-trigger" data-action="search" aria-label="${escape(t.search)}" title="${escape(t.search)}">${icon('search')}</button>
@@ -87,14 +74,9 @@ export function storefrontView({ t, lang, look, count, filter, deals, visiblePro
           ${catalogView(visibleProducts, t, lang, money)}
         </div>
       </section>
-      <aside class="guide-prompt">
-        <span class="prompt-icon">${icon('shield')}</span>
-        <p>${escape(t.guidePrompt)}</p>
-        <button type="button" class="text-button" data-action="guide">${escape(t.guide)}${icon('arrowRight')}</button>
-      </aside>
     </main>
     <footer class="site-footer">
-      <div class="shell footer-inner">${brand(look)}<span>${escape(t.footer)}</span></div>
+      <div class="shell footer-inner">${brand(look)}<button type="button" class="text-button" data-action="merchant">${escape(t.storeInfo.title)}</button></div>
     </footer>`;
 }
 
@@ -182,24 +164,46 @@ export function cartView(items, subtotal, t, lang, money) {
   return `<div class="panel-body">${panelHeading(t.cartTitle, t)}${contents}</div>`;
 }
 
-function warningSigns(t) {
+export function merchantView(shopName, t, returnToPayment) {
+  const info = t.storeInfo;
+  return `<div class="panel-body">
+    ${panelHeading(info.title, t)}
+    <dl class="merchant-details">
+      <div><dt>${escape(t.checkoutFlow.merchant)}</dt><dd>${escape(shopName)}</dd></div>
+      <div><dt>${escape(info.support)}</dt><dd>${escape(info.email)}</dd></div>
+      <div><dt>${escape(info.returns)}</dt><dd>${escape(info.returnsPolicy)}</dd></div>
+    </dl>
+    ${returnToPayment ? `<button type="button" class="text-button" data-action="close">${icon('arrowLeft')}${escape(info.back)}</button>` : ''}
+  </div>`;
+}
+
+function warningSigns(t, evidence = {}) {
   const signIcons = { price: 'tag', urgency: 'clock', seller: 'shield' };
   return `<ul class="sign-list">${Object.entries(t.signs).map(([key, { title, text }]) => `<li>
     <span class="sign-icon">${icon(signIcons[key])}</span>
-    <div><h3>${escape(title)}</h3><p>${escape(text)}</p></div>
+    <div><h3>${escape(title)}</h3><p>${escape(evidence[key] ?? text)}</p></div>
   </li>`).join('')}</ul>`;
 }
 
-export function revealView(t, amount) {
+export function revealView({ product, amount, look, method, merchantViewed }, t, lang, money) {
+  const evidence = {
+    price: interpolate(t.revealEvidence.price, {
+      product: product[lang].name, price: money(product.price), original: money(product.compareAt), discount: discount(product),
+    }),
+    urgency: interpolate(t.revealEvidence.urgency, { promotion: look.hero[lang].label }),
+    seller: merchantViewed ? t.revealEvidence.sellerOpened : t.revealEvidence.sellerSkipped,
+  };
   return `<div class="reveal-body">
     ${dismiss(t)}
     <div class="reveal-banner"><h2 class="reveal-title" id="panel-title" tabindex="-1">${escape(store.revealTitle)}</h2></div>
     <div class="reveal-copy">
-      <p class="reveal-intro">${escape(t.revealIntro)}</p>
-      <p>${escape(interpolate(t.revealExplanation, { amount }))}</p>
+      <p class="reveal-intro">${escape(interpolate(t.revealIntro, { site: store.siteName }))}</p>
+      <p>${escape(interpolate(t.revealExplanation, {
+        amount: money(amount), merchant: look.name, method: t.checkoutFlow.methods[method].name,
+      }))}</p>
       <div class="reveal-ai">${icon('spark')}<p>${escape(t.aiLesson)}</p></div>
       <h3 class="sign-heading">${escape(t.revealHeading)}</h3>
-      ${warningSigns(t)}
+      ${warningSigns(t, evidence)}
       <div class="reveal-actions">
         <button type="button" class="primary" data-action="close">${escape(t.returnToShop)}${icon('arrowRight')}</button>
         <button type="button" class="text-button" data-action="guide">${escape(t.learnMore)}</button>

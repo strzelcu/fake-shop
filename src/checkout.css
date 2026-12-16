@@ -141,6 +141,7 @@
 .provider-transaction dt { color: var(--muted); font-size: .83rem; }
 .provider-transaction dd { margin: 0; font-weight: 820; text-align: right; }
 .provider-transaction > div:last-child dd { font-family: var(--display-font); font-size: 1.34rem; letter-spacing: -.045em; }
+.provider-merchant { padding: 0; border: 0; background: transparent; color: var(--chip-ink); font-weight: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .provider-note, .payment-processing p { color: var(--muted); font-size: .87rem; line-height: 1.45; }
 .provider-instrument { display: flex; align-items: start; gap: 10px; margin-bottom: 13px; }
 .instrument-icon { display: grid; flex: none; place-items: center; width: 34px; height: 34px; border-radius: 8px; background: var(--chip); color: var(--chip-ink); }

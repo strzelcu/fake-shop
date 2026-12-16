@@ -1,15 +1,19 @@
 locale: pl-PL
-pageDescription: Interaktywny sklep, w którym nauczysz się rozpoznawać oszustwa zakupowe.
+pageDescription: Kupuj popularne produkty i odkrywaj najnowsze oferty.
 skip: Przejdź do produktów
-training: Symulacja edukacyjna
-aiDisclosure: Stworzono z AI w kilka minut
-aiLesson: Wygląd sklepu, zdjęcia produktów i teksty ofert powstały z pomocą AI w kilka minut. Wiarygodnie wyglądający sklep można stworzyć szybko, więc przed zapłatą sprawdź, kto za nim stoi.
-appearance: Wygląd sklepu
-appearanceLabel: Wybierz wygląd sklepu
+deliveryFrom: 'Dostawa od {amount}'
+aiLesson: Wygląd sklepu, zdjęcia produktów i teksty ofert powstały z pomocą AI w kilka minut. Przed zapłatą sprawdź, kto stoi za sklepem.
 language: Język
 shop: Sklep
 deals: Okazje
-guide: Poradnik
+storeInfo:
+  contact: Kontakt
+  title: Dane sklepu
+  support: Obsługa zamówień
+  email: pomoc@example.test
+  returns: Zwroty
+  returnsPolicy: Informację o zwrocie otrzymasz wraz z potwierdzeniem zamówienia.
+  back: Wróć do płatności
 navigation: Nawigacja główna
 search: Szukaj
 bag: Koszyk
@@ -40,7 +44,7 @@ remove: 'Usuń z koszyka: {product}'
 subtotal: Suma produktów
 checkout: Przejdź do zamówienia
 checkoutFlow:
-  demo: Zamówienie demonstracyjne
+  orderLabel: Zamówienie
   progress: Etapy zamówienia
   steps:
     delivery: Dostawa
@@ -52,39 +56,38 @@ checkoutFlow:
     payment: Wybierz metodę płatności
     review: Sprawdź zamówienie
     authorize: Autoryzuj płatność
-    processing: Przetwarzanie płatności testowej
+    processing: Przetwarzanie płatności
   profileHeading: Dane kontaktowe i adres
-  profilePrompt: Użyj przykładowego profilu, aby uzupełnić dane kontaktowe i adres dostawy.
-  useProfile: Użyj przykładowych danych
+  useProfile: Użyj tego adresu
   shippingHeading: Sposób dostawy
   shippingFee: Dostawa
   shippingPending: Wybierz sposób dostawy
   shipping:
     courier:
       name: Dostawa kurierem
-      description: Na przykładowy adres w 1–2 dni robocze
+      description: Pod podany adres w 1–2 dni robocze
     locker:
       name: Automat paczkowy
-      description: Do automatu testowego 01 w 2–3 dni robocze
+      description: Do automatu paczkowego w 2–3 dni robocze
   methods:
     card:
       name: Karta płatnicza
-      description: Autoryzuj obciążenie przy użyciu karty testowej.
-      detailLabel: Karta testowa
+      description: Zapłać zapisaną kartą.
+      detailLabel: Karta z końcówką
       detail: '•••• 4242'
-      use: Wczytaj kartę testową
+      use: Użyj zapisanej karty
     mobile:
       name: Mobilny kod płatności
-      description: Użyj sześciocyfrowego kodu z portfela testowego.
-      detailLabel: Kod z portfela testowego
+      description: Zapłać sześciocyfrowym kodem z portfela.
+      detailLabel: Kod z portfela
       detail: '482 715'
-      use: Użyj kodu testowego
+      use: Użyj dostępnego kodu
     transfer:
       name: Przelew bankowy
-      description: Zatwierdź przelew z testowego rachunku bankowego.
-      detailLabel: Testowy rachunek bankowy
+      description: Zatwierdź przelew z zapisanego rachunku.
+      detailLabel: Rachunek bankowy
       detail: 'Rachunek bieżący · •••• 0001'
-      use: Wybierz rachunek testowy
+      use: Wybierz rachunek
   orderSummary: Podsumowanie zamówienia
   total: Do zapłaty
   backToBag: Wróć do koszyka
@@ -93,14 +96,19 @@ checkoutFlow:
   continueToReview: Sprawdź zamówienie
   payAmount: 'Zapłać {amount}'
   merchant: Sprzedawca
-  provider: Symulator płatności
-  demoNotice: Na tym etapie użyj podanych tu testowych danych płatniczych.
-  approve: Zatwierdź płatność testową
+  provider: Płatność online
+  authorizationHint: Przed zatwierdzeniem sprawdź odbiorcę i kwotę.
+  approve: Zatwierdź płatność
   cancel: Anuluj płatność
-  processing: Autoryzujemy płatność testową i wracamy do sklepu…
-revealIntro: To była symulacja zakupu z użyciem przykładowych danych.
-revealExplanation: 'W prawdziwym oszustwie sprzedawca mógłby zatrzymać {amount}, zniknąć i nigdy nie wysłać zamówienia.'
-revealHeading: Jakie były sygnały ostrzegawcze?
+  processing: Autoryzujemy płatność i wracamy do sklepu…
+revealIntro: '{site} to symulacja oszustwa zakupowego. Dane i płatność były fikcyjne.'
+revealExplanation: 'Błąd nastąpił przy zatwierdzeniu płatności na {amount} dla sklepu {merchant} metodą „{method}”. W prawdziwym oszustwie sprzedawca mógłby zatrzymać pieniądze i nic nie wysłać.'
+revealHeading: Co można było sprawdzić przed zapłatą?
+revealEvidence:
+  price: 'Sklep oferował „{product}” za {price} zamiast deklarowanych {original} (−{discount}%). Przed zakupem porównaj cenę w znanych sklepach.'
+  urgency: 'Hasło „{promotion}” zachęcało do pośpiechu. Sprawdź cenę i sprzedawcę także w trakcie promocji.'
+  sellerOpened: 'W otwartych danych sklepu widniała tylko nazwa handlowa i adres pomocy. Przed zatwierdzeniem płatności sprawdź nazwę rejestrową firmy i niezależne opinie.'
+  sellerSkipped: 'Przed zatwierdzeniem można było kliknąć nazwę sprzedawcy i sprawdzić dane sklepu. Warto wtedy poszukać nazwy rejestrowej firmy i niezależnych opinii.'
 returnToShop: Wróć do sklepu
 learnMore: Przeczytaj poradnik
 guideTitle: Jak rozpoznać fałszywy sklep
@@ -117,6 +125,4 @@ signs:
     text: Przed zapłatą sprawdź nazwę firmy, dane kontaktowe, zasady zwrotów i niezależne opinie.
 recoveryTitle: Podejrzewasz oszustwo po zapłacie?
 recovery: Jak najszybciej skontaktuj się z bankiem lub dostawcą płatności. Zachowaj potwierdzenia, wiadomości i zrzuty ekranu, a następnie zgłoś sprawę odpowiednim służbom.
-guidePrompt: Sprawdź sygnały ostrzegawcze przed zapłatą.
-footer: Symulacja edukacyjna · Bez prawdziwych zakupów
 removeLabel: Usuń

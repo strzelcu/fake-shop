@@ -1,15 +1,19 @@
 locale: en-GB
-pageDescription: An interactive storefront for learning to spot shopping scams.
+pageDescription: Shop popular products and discover the latest offers.
 skip: Skip to products
-training: Scam awareness demo
-aiDisclosure: Built with AI in a few minutes
-aiLesson: The shop design, product images and sales copy were generated with AI in minutes. A convincing storefront is easy to make, so check who is behind it before you pay.
-appearance: Storefront
-appearanceLabel: Choose a storefront design
+deliveryFrom: 'Delivery from {amount}'
+aiLesson: AI generated the shop design, product images and sales copy in a few minutes. Check who is behind a storefront before you pay.
 language: Language
 shop: Shop
 deals: Deals
-guide: Scam guide
+storeInfo:
+  contact: Contact
+  title: Store information
+  support: Order support
+  email: help@example.test
+  returns: Returns
+  returnsPolicy: Return instructions are provided with the order confirmation.
+  back: Back to payment
 navigation: Main navigation
 search: Search
 bag: Bag
@@ -40,7 +44,7 @@ remove: 'Remove {product}'
 subtotal: Subtotal
 checkout: Continue to checkout
 checkoutFlow:
-  demo: Demo checkout
+  orderLabel: Checkout
   progress: Checkout progress
   steps:
     delivery: Delivery
@@ -52,39 +56,38 @@ checkoutFlow:
     payment: Choose payment method
     review: Review your order
     authorize: Authorize payment
-    processing: Processing demo payment
+    processing: Processing payment
   profileHeading: Contact and address
-  profilePrompt: Use the sample profile to fill in the delivery and contact details.
-  useProfile: Use sample details
+  useProfile: Use this address
   shippingHeading: Delivery method
   shippingFee: Delivery
   shippingPending: Choose delivery
   shipping:
     courier:
       name: Courier delivery
-      description: To the sample address in 1–2 business days
+      description: To your delivery address in 1–2 business days
     locker:
       name: Parcel locker
-      description: Demo locker 01 in 2–3 business days
+      description: To a parcel locker in 2–3 business days
   methods:
     card:
       name: Credit or debit card
-      description: Authorize a charge with a demo card.
-      detailLabel: Demo card
+      description: Pay with a saved card.
+      detailLabel: Card ending in
       detail: '•••• 4242'
-      use: Load demo card
+      use: Use saved card
     mobile:
       name: Mobile payment code
-      description: Use a six-digit code from the demo wallet.
-      detailLabel: Demo wallet code
+      description: Pay with a six-digit code from your wallet.
+      detailLabel: Wallet code
       detail: '482 715'
-      use: Use demo code
+      use: Use available code
     transfer:
       name: Bank transfer
-      description: Approve a transfer from a demo bank account.
-      detailLabel: Demo bank account
+      description: Authorize a transfer from a saved account.
+      detailLabel: Bank account
       detail: 'Current account · •••• 0001'
-      use: Select demo account
+      use: Select account
   orderSummary: Order summary
   total: Total to pay
   backToBag: Back to bag
@@ -93,14 +96,19 @@ checkoutFlow:
   continueToReview: Review order
   payAmount: 'Pay {amount}'
   merchant: Merchant
-  provider: Demo payment provider
-  demoNotice: This step uses the test payment details shown here.
-  approve: Approve demo payment
+  provider: Online payment
+  authorizationHint: Check the merchant and amount before confirming.
+  approve: Approve payment
   cancel: Cancel payment
-  processing: Authorizing the demo payment and returning to the shop…
-revealIntro: You completed a simulated purchase using only sample details.
-revealExplanation: 'In a real scam, the seller could take your {amount}, disappear and never ship the order.'
-revealHeading: What were the warning signs?
+  processing: Authorizing payment and returning to the shop…
+revealIntro: '{site} is a shopping-scam simulation. All checkout details and charges were fictional.'
+revealExplanation: 'You approved a {amount} payment to {merchant} using {method}. In a real scam, the seller could keep the money and never send the order.'
+revealHeading: What could you have checked before paying?
+revealEvidence:
+  price: '{product} was offered at {price}, down from a claimed {original} (−{discount}%). Compare that price with established retailers before buying.'
+  urgency: 'The shop used “{promotion}” to make the offer feel urgent. Take time to check the price and the seller, even during a sale.'
+  sellerOpened: 'The store information showed only a trading name and a help address. Check the legal company name and independent reviews before you approve a payment.'
+  sellerSkipped: 'You could open the store information by clicking the merchant name before paying. Check the legal company name and independent reviews before approving.'
 returnToShop: Back to the shop
 learnMore: Read the scam guide
 guideTitle: How to spot a fake shop
@@ -117,6 +125,4 @@ signs:
     text: Check for a real company name, contact details, a return policy and independent reviews before you pay.
 recoveryTitle: Already paid a suspicious seller?
 recovery: Contact your bank or payment provider promptly. Keep receipts, messages and screenshots, and report the shop to your local fraud reporting service.
-guidePrompt: Know the signs before you pay.
-footer: Educational simulation · No real purchases
 removeLabel: Remove

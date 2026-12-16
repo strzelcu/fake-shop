@@ -1,8 +1,7 @@
 const shapes = {
   bolt: '<path d="M13 2 4.5 13h6l-.5 9L19.5 11h-6l.5-9z"/>',
   shield: '<path d="M12 22c4-2 8-5.7 8-11V5l-8-3-8 3v6c0 5.3 4 9 8 11z"/><path d="m9 12 2 2 4-4"/>',
-  layers: '<path d="m12 3 9 5-9 5-9-5 9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/>',
-  chevron: '<path d="m6 9 6 6 6-6"/>',
+  truck: '<path d="M3 6h12v10H3zM15 10h4l3 3v3h-7"/><circle cx="7" cy="17" r="2"/><circle cx="18" cy="17" r="2"/>',
   search: '<circle cx="10.8" cy="10.8" r="6.3"/><path d="m16 16 4 4"/>',
   bag: '<path d="M5 8h14l1.5 13h-17L5 8zM9 10V6a3 3 0 0 1 6 0v4"/>',
   arrowRight: '<path d="M4 12h15m-6-6 6 6-6 6"/>',
