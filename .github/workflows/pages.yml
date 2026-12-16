@@ -34,11 +34,33 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     permissions:
+      actions: read
       pages: write
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - name: Wait for the branch Pages publisher
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          build_type=$(gh api "repos/${GITHUB_REPOSITORY}/pages" --jq '.build_type')
+          if [[ "$build_type" != legacy ]]; then
+            exit 0
+          fi
+
+          # The branch publisher can otherwise replace the compiled site with source files.
+          for attempt in {1..60}; do
+            status=$(gh api --method GET "repos/${GITHUB_REPOSITORY}/actions/runs" \
+              -f head_sha="$GITHUB_SHA" -f event=dynamic \
+              --jq '[.workflow_runs[] | select(.path == "dynamic/pages/pages-build-deployment")][0].status // "missing"')
+            if [[ "$status" == completed || ( "$status" == missing && "$attempt" -ge 6 ) ]]; then
+              exit 0
+            fi
+            sleep 5
+          done
+          echo 'The branch Pages publisher is still running.' >&2
+          exit 1
       - id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
