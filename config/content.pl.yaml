@@ -27,8 +27,8 @@ heroUpTo: Aż do
 heroOff: rabatu
 catalog: Popularne produkty
 dealsHeading: Najlepsze okazje
-samplePrices: Ceny i promocje są przykładowe.
-photoCredit: Zdjęcie (kadrowanie i zmiana rozmiaru)
+catalogNote: Ceny i promocje są przykładowe. Ilustracje produktów wygenerowano z pomocą AI.
+productImageNote: Ilustracja produktu wygenerowana przez AI
 all: Wszystkie
 filterLabel: Kategorie produktów
 noProducts: W tej kategorii nie ma produktów.

@@ -1,161 +1,48 @@
-district-hero:
-  src: images/district-hero.webp
-  en: Lavender over-ear headphones floating over a violet studio backdrop
-  pl: Lawendowe słuchawki nauszne unoszące się na fioletowym tle
-headphones-illustration:
-  src: images/headphones.webp
-  en: Lavender over-ear headphones on a pale violet background
-  pl: Lawendowe słuchawki nauszne na jasnofioletowym tle
-sneakers-illustration:
-  src: images/sneakers.webp
-  en: Cream and burgundy low-top sneaker
-  pl: Kremowo-bordowy niski but sportowy
-smartphone-illustration:
-  src: images/smartphone.webp
-  en: Front and back of a graphite smartphone
-  pl: Przód i tył grafitowego smartfona
-console-illustration:
-  src: images/console.webp
-  en: Handheld console with a colorful screen
-  pl: Przenośna konsola do gier z kolorowym ekranem
-watch-illustration:
-  src: images/watch.webp
-  en: Graphite smartwatch with a dark strap
-  pl: Grafitowy smartwatch z ciemnym paskiem
-earbuds-illustration:
-  src: images/earbuds.webp
-  en: White wireless earbuds beside their open charging case
-  pl: Białe słuchawki bezprzewodowe obok otwartego etui ładującego
-camera-illustration:
-  src: images/camera.webp
-  en: Cream and olive instant camera
-  pl: Kremowo-oliwkowy aparat natychmiastowy
-vacuum-illustration:
-  src: images/vacuum.webp
-  en: Round black robot vacuum
-  pl: Okrągły czarny robot sprzątający
-skincare-illustration:
-  src: images/skincare.webp
-  en: Serum bottle, face cream jar and cleanser tube on a rose backdrop
-  pl: Butelka serum, słoiczek kremu i tubka żelu na różowym tle
-espresso-illustration:
-  src: images/espresso.webp
-  en: Stainless steel espresso machine with a small cup
-  pl: Stalowy ekspres ciśnieniowy z małą filiżanką
-jacket-illustration:
-  src: images/jacket.webp
-  en: Forest green quilted puffer jacket
-  pl: Pikowana kurtka puchowa w kolorze ciemnej zieleni
-backpack-illustration:
-  src: images/backpack.webp
-  en: Tan travel backpack with dark buckles
-  pl: Beżowy plecak podróżny z ciemnymi klamrami
-
 headphones:
-  src: images/models/headphones.webp
-  en: "Black Bose QuietComfort 35 II headphones"
-  pl: "Czarne słuchawki Bose QuietComfort 35 II"
-  credit:
-    author: "Carsonjp21"
-    source: "https://commons.wikimedia.org/wiki/File:Bose_QuietComfort_35_II_Wireless_Headphones.jpg"
-    license: "CC BY-SA 4.0"
-    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0"
-sneakers:
-  src: images/models/sneakers.webp
-  en: "White adidas Superstar shoes with black stripes"
-  pl: "Białe buty adidas Superstar z czarnymi paskami"
-  credit:
-    author: "Yahoo! Blog from Sunnyvale, California, USA"
-    source: "https://commons.wikimedia.org/wiki/File:Adidas_Superstar_shoes_pair.jpg"
-    license: "CC BY 2.0"
-    licenseUrl: "https://creativecommons.org/licenses/by/2.0"
+  src: images/headphones.webp
+  en: Black over-ear headphones on a lavender studio pedestal
+  pl: Czarne słuchawki nauszne na lawendowym postumencie
 smartphone:
-  src: images/models/smartphone.webp
-  en: "Front and back views of Apple iPhone 15 phones"
-  pl: "Telefony Apple iPhone 15 widoczne od przodu i od tyłu"
-  credit:
-    author: "IPHONE 15"
-    source: "https://commons.wikimedia.org/wiki/File:Apple_iPhone_15.jpg"
-    license: "CC BY-SA 4.0"
-    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+  src: images/smartphone.webp
+  en: Front and back of a light blue smartphone with two rear cameras
+  pl: Przód i tył jasnoniebieskiego smartfona z dwoma tylnymi aparatami
 console:
-  src: images/models/console.webp
-  en: "Nintendo Switch OLED with white Joy-Con controllers"
-  pl: "Nintendo Switch OLED z białymi kontrolerami Joy-Con"
-  credit:
-    author: "PantheraLeo1359531"
-    source: "https://commons.wikimedia.org/wiki/File:Nintendo_Switch_%E2%80%93_OLED-Modell-Konsole_20230506_HOF01643_RAW-Export.png"
-    license: "CC BY 4.0"
-    licenseUrl: "https://creativecommons.org/licenses/by/4.0"
+  src: images/console.webp
+  en: Handheld console with white controllers and a blue and violet screen
+  pl: Przenośna konsola z białymi kontrolerami oraz niebiesko-fioletowym ekranem
 watch:
-  src: images/models/watch.webp
-  en: "Apple Watch Series 8 with a dark sport band"
-  pl: "Apple Watch Series 8 z ciemnym paskiem sportowym"
-  credit:
-    author: "iGeeksBlog"
-    source: "https://commons.wikimedia.org/wiki/File:Apple_Watch_Series_8.jpg"
-    license: "CC BY-SA 4.0"
-    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+  src: images/watch.webp
+  en: Dark smartwatch with a rounded rectangular face and a charcoal strap
+  pl: Ciemny smartwatch z zaokrąglonym prostokątnym ekranem i grafitowym paskiem
 earbuds:
-  src: images/models/earbuds.webp
-  en: "Second-generation Apple AirPods Pro beside their charging case"
-  pl: "Apple AirPods Pro drugiej generacji obok etui ładującego"
-  credit:
-    author: "Hajoon0102"
-    source: "https://commons.wikimedia.org/wiki/File:AirPods_Pro_%282nd_generation%29.jpg"
-    license: "CC BY-SA 4.0"
-    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+  src: images/earbuds.webp
+  en: White earbuds and an open charging case on a sage green background
+  pl: Białe słuchawki i otwarte etui ładujące na szałwiowym tle
 camera:
-  src: images/models/camera.webp
-  en: "White Fujifilm Instax Mini 12 on a bed of pine needles"
-  pl: "Biały Fujifilm Instax Mini 12 na sosnowych igłach"
-  credit:
-    author: "Tony Webster"
-    source: "https://commons.wikimedia.org/wiki/File:Fujifilm_Instax_Mini_12_-_Instant_Film_Camera_%2852950271338%29.jpg"
-    license: "CC BY 2.0"
-    licenseUrl: "https://creativecommons.org/licenses/by/2.0"
-vacuum:
-  src: images/models/vacuum.webp
-  en: "iRobot Roomba Combo 2 Essential parked at its station"
-  pl: "iRobot Roomba Combo 2 Essential przy stacji ładującej"
-  credit:
-    author: "Piperpet"
-    source: "https://commons.wikimedia.org/wiki/File:Roomba_Combo_2_Essential.jpg"
-    license: "CC BY-SA 4.0"
-    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0"
-skincare:
-  src: images/models/skincare.webp
-  en: "A blue tin of NIVEA Creme"
-  pl: "NIVEA Creme w niebieskiej puszce"
-  credit:
-    author: "Susana22BN"
-    source: "https://commons.wikimedia.org/wiki/File:Nivea_Creme.webp"
-    license: "CC BY-SA 4.0"
-    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0"
-espresso:
-  src: images/models/espresso.webp
-  en: "AeroPress Go coffee maker and accessories on a rock"
-  pl: "Zaparzacz AeroPress Go i akcesoria na kamieniu"
-  credit:
-    author: "Bex Walton from London, England"
-    source: "https://commons.wikimedia.org/wiki/File:Aeropress_Go_%2849770783416%29.jpg"
-    license: "CC BY 2.0"
-    licenseUrl: "https://creativecommons.org/licenses/by/2.0"
+  src: images/camera.webp
+  en: Mint green instant camera on a cream background
+  pl: Miętowy aparat natychmiastowy na kremowym tle
 jacket:
-  src: images/models/jacket.webp
-  en: "Orange Patagonia Nano Puff jacket on a hanger"
-  pl: "Pomarańczowa kurtka Patagonia Nano Puff na wieszaku"
-  credit:
-    author: "ajay_suresh"
-    source: "https://commons.wikimedia.org/wiki/File:Patagonia_Nano-Puff_Jacket_%2851011161655%29.jpg"
-    license: "CC BY 2.0"
-    licenseUrl: "https://creativecommons.org/licenses/by/2.0"
-backpack:
-  src: images/models/backpack.webp
-  en: "Red Fjällräven Kånken backpack"
-  pl: "Czerwony plecak Fjällräven Kånken"
-  credit:
-    author: "Matti Blume"
-    source: "https://commons.wikimedia.org/wiki/File:Fjallraven%2C_OutDoor_2018%2C_Friedrichshafen_%281X7A0438%29.jpg"
-    license: "CC BY-SA 4.0"
-    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+  src: images/jacket.webp
+  en: Quilted teal jacket with a stand collar and a front zip
+  pl: Morska pikowana kurtka ze stójką i zamkiem z przodu
+jeans:
+  src: images/jeans.webp
+  en: Indigo straight-leg jeans laid flat on a warm ivory background
+  pl: Niebieskie jeansy z prostymi nogawkami rozłożone na jasnym tle
+track-top:
+  src: images/track-top.webp
+  en: Burgundy zip-up track top with white stripes down the sleeves
+  pl: Bordowa rozpinana bluza dresowa z białymi paskami na rękawach
+tshirt:
+  src: images/tshirt.webp
+  en: Off-white oversized T-shirt with a crew neck on a muted pink backdrop
+  pl: Kremowa luźna koszulka z okrągłym dekoltem na przygaszonym różowym tle
+hoodie:
+  src: images/hoodie.webp
+  en: Heather grey pullover hoodie with a kangaroo pocket
+  pl: Szara melanżowa bluza z kapturem i przednią kieszenią typu kangurka
+puffer:
+  src: images/puffer.webp
+  en: Ochre puffer jacket with broad quilting and black shoulders
+  pl: Ochrowa kurtka puchowa z szerokim pikowaniem i czarną górą

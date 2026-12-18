@@ -79,7 +79,7 @@ export function storefrontView({ t, lang, look, count, filter, deals, visiblePro
         <div class="catalog-top">
           <div>
             <h2 id="catalog-title">${escape(deals ? t.dealsHeading : t.catalog)}</h2>
-            <p class="catalog-note">${escape(t.samplePrices)}</p>
+            <p class="catalog-note">${escape(t.catalogNote)}</p>
           </div>
           <div id="filters" class="filters" role="group" aria-label="${escape(t.filterLabel)}">
             ${filtersView(t, lang, filter)}
@@ -141,14 +141,13 @@ export function panelHeading(title, t, dismissible = true) {
 
 export function productView(product, t, lang, money) {
   const { name, description } = product[lang];
-  const { credit } = images[product.image];
   return `<div class="panel-body product-detail">
     ${panelHeading(name, t)}
     <div class="detail-photo">${imageFor(product.image, lang, 'eager')}<span class="discount">−${discount(product)}%</span></div>
+    <p class="product-image-note">${escape(t.productImageNote)}</p>
     <p>${escape(description)}</p>
     ${priceView(product, t, money)}
     <button type="button" class="primary full" data-action="add-detail" data-value="${escape(product.id)}">${icon('bag')}${escape(t.addDetails)}</button>
-    ${credit ? `<p class="photo-credit">${escape(t.photoCredit)} <a href="${escape(credit.source)}" target="_blank" rel="noopener noreferrer">${escape(credit.author)}</a> · <a href="${escape(credit.licenseUrl)}" target="_blank" rel="noopener noreferrer">${escape(credit.license)}</a></p>` : ''}
   </div>`;
 }
 

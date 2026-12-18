@@ -428,8 +428,7 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
 .product-detail p, .guide-body > p { color: var(--muted); line-height: 1.55; }
 .product-detail .prices { margin: 10px 0 18px; }
 .product-detail .prices strong { font-size: 1.65rem; }
-.photo-credit { margin: 10px 0 0; font-size: .75rem; overflow-wrap: anywhere; }
-.photo-credit a { text-underline-offset: 2px; }
+.product-image-note { margin: 6px 0 0; font-size: .78rem; }
 .empty-cart { text-align: center; padding: 26px 0; color: var(--muted); }
 .empty-cart .icon { width: 35px; height: 35px; }
 .cart-list, .search-results { padding: 0; margin: 0; list-style: none; }

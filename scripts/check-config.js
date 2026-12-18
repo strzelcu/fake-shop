@@ -80,12 +80,6 @@ try {
     check(/^images\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_.-]+\.(?:webp|avif|png|jpe?g)$/i.test(image.src), `${id} must use a local path in public/images`);
     check(existsSync(new URL(`public/${image.src}`, root)), `${id} references a missing image: ${image.src}`);
     for (const lang of languages) text(image[lang], `images.${id}.${lang}`);
-    if (image.credit) {
-      for (const key of ['author', 'license']) text(image.credit[key], `images.${id}.credit.${key}`);
-      for (const key of ['source', 'licenseUrl']) {
-        check(/^https:\/\//.test(image.credit[key]), `images.${id}.credit.${key} needs an HTTPS link`);
-      }
-    }
   }
 
   for (const [id, category] of Object.entries(categories)) {

@@ -8,9 +8,9 @@
     street: ul. Pasażowa 14
     locality: 00-000 Warszawa
     email: biuro@drop-district.example
-  featured: [headphones, sneakers, smartphone, console]
+  featured: [headphones, track-top, smartphone, console]
   hero:
-    image: district-hero
+    image: headphones
     en:
       label: Flash drop
       title: [Big deals., Small prices.]
@@ -33,7 +33,7 @@
     email: biuro@pixel-supply.example
   featured: [smartphone, watch, console, headphones]
   hero:
-    image: smartphone-illustration
+    image: smartphone
     en:
       label: Stock clearance
       title: [Upgrade., Pay less.]
@@ -54,18 +54,18 @@
     street: ul. Wystawowa 22
     locality: 00-000 Poznań
     email: biuro@sole-rush.example
-  featured: [sneakers, backpack, jacket, watch]
+  featured: [track-top, jeans, hoodie, tshirt]
   hero:
-    image: sneakers-illustration
+    image: track-top
     en:
-      label: Limited sizes
-      title: [Fresh kicks., Fast drop.]
-      description: Classic court sneakers and streetwear staples at outlet prices.
+      label: Streetwear sale
+      title: [Fresh layers., Fast drop.]
+      description: Track tops, jeans and hoodies at outlet prices.
       action: Shop streetwear
     pl:
-      label: Ostatnie rozmiary
-      title: [Nowe buty., Krótka okazja.]
-      description: Klasyczne sneakersy i streetwearowe hity w cenach outletowych.
+      label: Promocja na streetwear
+      title: [Nowe fasony., Krótka okazja.]
+      description: Bluzy dresowe, jeansy i bluzy z kapturem w cenach outletowych.
       action: Zobacz streetwear
 - id: studio
   name: Studio Still
@@ -77,18 +77,18 @@
     street: ul. Kliszy 9
     locality: 00-000 Kraków
     email: biuro@studio-still.example
-  featured: [camera, headphones, earbuds, backpack]
+  featured: [camera, headphones, earbuds, tshirt]
   hero:
-    image: camera-illustration
+    image: camera
     en:
       label: Weekend sale
       title: [Make it, a moment.]
-      description: Instant cameras and easy-to-carry gear for the things you’ll want to keep.
+      description: An instant camera and wireless audio for days out and weekends away.
       action: Explore the collection
     pl:
       label: Weekendowa wyprzedaż
       title: [Zatrzymaj, tę chwilę.]
-      description: Aparaty natychmiastowe i poręczne akcesoria do utrwalania ważnych chwil.
+      description: Aparat natychmiastowy i słuchawki bezprzewodowe na wyjścia i weekendowe wyjazdy.
       action: Zobacz kolekcję
 - id: volt
   name: Volt Audio
@@ -102,7 +102,7 @@
     email: biuro@volt-audio.example
   featured: [earbuds, headphones, watch, smartphone]
   hero:
-    image: earbuds-illustration
+    image: earbuds
     en:
       label: One-day audio sale
       title: [Turn it up., Spend less.]
@@ -119,23 +119,23 @@
   layout: petal
   mark: flower
   merchant:
-    operator: Petal Beauty Retail
+    operator: Petal Apparel Retail
     street: ul. Płatkowa 11
     locality: 00-000 Łódź
     email: biuro@petal-and-co.example
-  featured: [skincare, camera, earbuds, espresso]
+  featured: [tshirt, hoodie, jeans, camera]
   hero:
-    image: skincare-illustration
+    image: tshirt
     en:
-      label: Beauty drop
-      title: [A little, everyday glow.]
-      description: Everyday skincare essentials in a limited sale.
-      action: Shop beauty
+      label: Everyday essentials sale
+      title: [Soft layers., Easy days.]
+      description: Relaxed T-shirts and cosy layers in a limited sale.
+      action: Shop clothing
     pl:
-      label: Promocja na kosmetyki
-      title: [Odrobina blasku, na co dzień.]
-      description: Kosmetyki do codziennej pielęgnacji w krótkiej wyprzedaży.
-      action: Zobacz kosmetyki
+      label: Promocja na codzienną odzież
+      title: [Miękkie tkaniny., Na co dzień.]
+      description: Luźne koszulki i wygodne bluzy w krótkiej wyprzedaży.
+      action: Zobacz odzież
 - id: arcade
   name: Arcade Relay
   wordmark: ARCADE RELAY
@@ -148,7 +148,7 @@
     email: biuro@arcade-relay.example
   featured: [console, headphones, smartphone, earbuds]
   hero:
-    image: console-illustration
+    image: console
     en:
       label: Limited power-up sale
       title: [Play more., Pay less.]
@@ -169,18 +169,18 @@
     street: ul. Graniowa 23
     locality: 00-000 Bielsko-Biała
     email: biuro@summit-goods.example
-  featured: [jacket, backpack, watch, sneakers]
+  featured: [jacket, puffer, hoodie, watch]
   hero:
-    image: jacket-illustration
+    image: jacket
     en:
       label: End-of-season sale
       title: [Go further., Pack lighter.]
-      description: Cold-weather layers and travel essentials at end-of-season prices.
+      description: Insulated jackets and warm layers at end-of-season prices.
       action: Shop outdoor gear
     pl:
       label: Wyprzedaż końca sezonu
       title: [Rusz dalej., Pakuj lżej.]
-      description: Ciepła odzież i akcesoria podróżne w cenach z końca sezonu.
+      description: Ocieplane kurtki i ciepłe bluzy w cenach z końca sezonu.
       action: Zobacz sprzęt na wyprawę
 - id: sunday
   name: Sunday Home
@@ -188,23 +188,23 @@
   layout: sunday
   mark: cup
   merchant:
-    operator: Sunday Home Wyposażenie
+    operator: Sunday Home Studio
     street: ul. Filiżankowa 6
     locality: 00-000 Lublin
     email: biuro@sunday-home.example
-  featured: [espresso, vacuum, skincare, camera]
+  featured: [hoodie, tshirt, headphones, jeans]
   hero:
-    image: espresso-illustration
+    image: hoodie
     en:
-      label: Home edit on sale
-      title: [Better mornings, begin at home.]
-      description: Coffee, clean floors and small comforts, all in this week’s home sale.
-      action: Shop home essentials
+      label: Weekend comfort sale
+      title: [Slow mornings., Soft layers.]
+      description: Soft hoodies, relaxed T-shirts and wireless headphones for a weekend at home.
+      action: Explore the weekend picks
     pl:
-      label: Promocja na sprzęt do domu
-      title: [Dobry poranek, zaczyna się w domu.]
-      description: Dobra kawa, czysta podłoga i drobne przyjemności w domowej wyprzedaży tygodnia.
-      action: Zobacz ofertę dla domu
+      label: Weekendowa wyprzedaż
+      title: [Spokojne poranki., Wygodne ubrania.]
+      description: Miękkie bluzy, luźne koszulki i słuchawki bezprzewodowe na weekend w domu.
+      action: Zobacz ofertę na weekend
 - id: good-finds
   name: Good Finds
   wordmark: good finds!
@@ -215,9 +215,9 @@
     street: ul. Zaułek Handlowy 10
     locality: 00-000 Szczecin
     email: biuro@good-finds.example
-  featured: [backpack, vacuum, watch, sneakers]
+  featured: [jeans, puffer, watch, tshirt]
   hero:
-    image: backpack-illustration
+    image: jeans
     en:
       label: Today’s top deals
       title: [Good finds., Gone fast.]

@@ -29,13 +29,13 @@ Each push to `main` builds and deploys `dist/` to `/fake-shop/` through GitHub A
 | --- | --- |
 | `config/storefronts.yaml` | Ten shop names, fictional merchant profiles, hero images, bilingual hero text and featured product order / Nazwy dziesięciu sklepów, fikcyjne dane sprzedawców, ilustracje główne, teksty w obu językach i kolejność wyróżnionych produktów |
 | `config/products.yaml` | Product names, categories, descriptions, prices and image IDs / Nazwy produktów, kategorie, opisy, ceny i identyfikatory zdjęć |
-| `config/images.yaml` | Image paths, alt text in both languages, photo sources and licences / Ścieżki obrazów, opisy alternatywne w obu językach, źródła i licencje zdjęć |
+| `config/images.yaml` | Image paths and alt text in both languages / Ścieżki obrazów i opisy alternatywne w obu językach |
 | `config/content.en.yaml`, `config/content.pl.yaml` | Navigation, cart, checkout and scam lesson text / Teksty nawigacji, koszyka, zamówienia i poradnika |
 | `config/checkout.yaml` | Fictional address and payment examples, delivery fees / Fikcyjne dane adresowe i płatnicze oraz koszty dostawy |
 | `config/store.yaml` | Fallback storefront and language, currency and reveal title / Zapasowy wygląd sklepu, domyślny język, waluta oraz tytuł ekranu oszustwa |
 
-Place new images in `public/images/` and reference their IDs from the catalog or storefront YAML. Rebuild after editing the files. The catalog features real product models with simulated PLN prices and licensed photos from Wikimedia Commons. The local WebP versions are resized and reframed under the licence listed for each photo in `config/images.yaml` and the product detail. Storefront banners use generated illustrations.
+Place new images in `public/images/` and reference their IDs from the catalog or storefront YAML. Rebuild after editing the files. The catalog features real electronics and clothing models with simulated PLN prices. The catalog and storefront banners use original AI-generated product illustrations based on written descriptions.
 
-Dodaj zdjęcia do `public/images/` i użyj ich identyfikatorów w plikach YAML produktów lub sklepów. Po zmianach uruchom ponownie `npm run build`. Katalog prezentuje prawdziwe modele produktów ze zdjęciami na otwartych licencjach z Wikimedia Commons i z przykładowymi cenami w PLN. Kadrowane wersje WebP podlegają licencjom podanym w `config/images.yaml` i na kartach produktów. Banery sklepów używają ilustracji generowanych przez AI.
+Dodaj ilustracje do `public/images/` i użyj ich identyfikatorów w plikach YAML produktów lub sklepów. Po zmianach uruchom ponownie `npm run build`. Katalog przedstawia rzeczywiste modele elektroniki i odzieży z przykładowymi cenami w PLN. Ilustracje produktów i banerów wygenerowano z pomocą AI na podstawie opisów modeli.
 
 The included looks are Drop District, Pixel Supply, Sole Rush, Studio Still, Volt Audio, Petal & Co., Arcade Relay, Summit Goods, Sunday Home and Good Finds. Use `?look=arcade&lang=pl` to start a new session in the Polish Arcade Relay storefront. A saved storefront takes precedence during an existing session.
