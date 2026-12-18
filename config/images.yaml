@@ -2,51 +2,160 @@ district-hero:
   src: images/district-hero.webp
   en: Lavender over-ear headphones floating over a violet studio backdrop
   pl: Lawendowe słuchawki nauszne unoszące się na fioletowym tle
-headphones:
+headphones-illustration:
   src: images/headphones.webp
   en: Lavender over-ear headphones on a pale violet background
   pl: Lawendowe słuchawki nauszne na jasnofioletowym tle
-sneakers:
+sneakers-illustration:
   src: images/sneakers.webp
   en: Cream and burgundy low-top sneaker
   pl: Kremowo-bordowy niski but sportowy
-smartphone:
+smartphone-illustration:
   src: images/smartphone.webp
   en: Front and back of a graphite smartphone
   pl: Przód i tył grafitowego smartfona
-console:
+console-illustration:
   src: images/console.webp
   en: Handheld console with a colorful screen
   pl: Przenośna konsola do gier z kolorowym ekranem
-watch:
+watch-illustration:
   src: images/watch.webp
   en: Graphite smartwatch with a dark strap
   pl: Grafitowy smartwatch z ciemnym paskiem
-earbuds:
+earbuds-illustration:
   src: images/earbuds.webp
   en: White wireless earbuds beside their open charging case
   pl: Białe słuchawki bezprzewodowe obok otwartego etui ładującego
-camera:
+camera-illustration:
   src: images/camera.webp
   en: Cream and olive instant camera
   pl: Kremowo-oliwkowy aparat natychmiastowy
-vacuum:
+vacuum-illustration:
   src: images/vacuum.webp
   en: Round black robot vacuum
   pl: Okrągły czarny robot sprzątający
-skincare:
+skincare-illustration:
   src: images/skincare.webp
   en: Serum bottle, face cream jar and cleanser tube on a rose backdrop
   pl: Butelka serum, słoiczek kremu i tubka żelu na różowym tle
-espresso:
+espresso-illustration:
   src: images/espresso.webp
   en: Stainless steel espresso machine with a small cup
   pl: Stalowy ekspres ciśnieniowy z małą filiżanką
-jacket:
+jacket-illustration:
   src: images/jacket.webp
   en: Forest green quilted puffer jacket
   pl: Pikowana kurtka puchowa w kolorze ciemnej zieleni
-backpack:
+backpack-illustration:
   src: images/backpack.webp
   en: Tan travel backpack with dark buckles
   pl: Beżowy plecak podróżny z ciemnymi klamrami
+
+headphones:
+  src: images/models/headphones.webp
+  en: "Black Bose QuietComfort 35 II headphones"
+  pl: "Czarne słuchawki Bose QuietComfort 35 II"
+  credit:
+    author: "Carsonjp21"
+    source: "https://commons.wikimedia.org/wiki/File:Bose_QuietComfort_35_II_Wireless_Headphones.jpg"
+    license: "CC BY-SA 4.0"
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+sneakers:
+  src: images/models/sneakers.webp
+  en: "White adidas Superstar shoes with black stripes"
+  pl: "Białe buty adidas Superstar z czarnymi paskami"
+  credit:
+    author: "Yahoo! Blog from Sunnyvale, California, USA"
+    source: "https://commons.wikimedia.org/wiki/File:Adidas_Superstar_shoes_pair.jpg"
+    license: "CC BY 2.0"
+    licenseUrl: "https://creativecommons.org/licenses/by/2.0"
+smartphone:
+  src: images/models/smartphone.webp
+  en: "Front and back views of Apple iPhone 15 phones"
+  pl: "Telefony Apple iPhone 15 widoczne od przodu i od tyłu"
+  credit:
+    author: "IPHONE 15"
+    source: "https://commons.wikimedia.org/wiki/File:Apple_iPhone_15.jpg"
+    license: "CC BY-SA 4.0"
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+console:
+  src: images/models/console.webp
+  en: "Nintendo Switch OLED with white Joy-Con controllers"
+  pl: "Nintendo Switch OLED z białymi kontrolerami Joy-Con"
+  credit:
+    author: "PantheraLeo1359531"
+    source: "https://commons.wikimedia.org/wiki/File:Nintendo_Switch_%E2%80%93_OLED-Modell-Konsole_20230506_HOF01643_RAW-Export.png"
+    license: "CC BY 4.0"
+    licenseUrl: "https://creativecommons.org/licenses/by/4.0"
+watch:
+  src: images/models/watch.webp
+  en: "Apple Watch Series 8 with a dark sport band"
+  pl: "Apple Watch Series 8 z ciemnym paskiem sportowym"
+  credit:
+    author: "iGeeksBlog"
+    source: "https://commons.wikimedia.org/wiki/File:Apple_Watch_Series_8.jpg"
+    license: "CC BY-SA 4.0"
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+earbuds:
+  src: images/models/earbuds.webp
+  en: "Second-generation Apple AirPods Pro beside their charging case"
+  pl: "Apple AirPods Pro drugiej generacji obok etui ładującego"
+  credit:
+    author: "Hajoon0102"
+    source: "https://commons.wikimedia.org/wiki/File:AirPods_Pro_%282nd_generation%29.jpg"
+    license: "CC BY-SA 4.0"
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+camera:
+  src: images/models/camera.webp
+  en: "White Fujifilm Instax Mini 12 on a bed of pine needles"
+  pl: "Biały Fujifilm Instax Mini 12 na sosnowych igłach"
+  credit:
+    author: "Tony Webster"
+    source: "https://commons.wikimedia.org/wiki/File:Fujifilm_Instax_Mini_12_-_Instant_Film_Camera_%2852950271338%29.jpg"
+    license: "CC BY 2.0"
+    licenseUrl: "https://creativecommons.org/licenses/by/2.0"
+vacuum:
+  src: images/models/vacuum.webp
+  en: "iRobot Roomba Combo 2 Essential parked at its station"
+  pl: "iRobot Roomba Combo 2 Essential przy stacji ładującej"
+  credit:
+    author: "Piperpet"
+    source: "https://commons.wikimedia.org/wiki/File:Roomba_Combo_2_Essential.jpg"
+    license: "CC BY-SA 4.0"
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+skincare:
+  src: images/models/skincare.webp
+  en: "A blue tin of NIVEA Creme"
+  pl: "NIVEA Creme w niebieskiej puszce"
+  credit:
+    author: "Susana22BN"
+    source: "https://commons.wikimedia.org/wiki/File:Nivea_Creme.webp"
+    license: "CC BY-SA 4.0"
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+espresso:
+  src: images/models/espresso.webp
+  en: "AeroPress Go coffee maker and accessories on a rock"
+  pl: "Zaparzacz AeroPress Go i akcesoria na kamieniu"
+  credit:
+    author: "Bex Walton from London, England"
+    source: "https://commons.wikimedia.org/wiki/File:Aeropress_Go_%2849770783416%29.jpg"
+    license: "CC BY 2.0"
+    licenseUrl: "https://creativecommons.org/licenses/by/2.0"
+jacket:
+  src: images/models/jacket.webp
+  en: "Orange Patagonia Nano Puff jacket on a hanger"
+  pl: "Pomarańczowa kurtka Patagonia Nano Puff na wieszaku"
+  credit:
+    author: "ajay_suresh"
+    source: "https://commons.wikimedia.org/wiki/File:Patagonia_Nano-Puff_Jacket_%2851011161655%29.jpg"
+    license: "CC BY 2.0"
+    licenseUrl: "https://creativecommons.org/licenses/by/2.0"
+backpack:
+  src: images/models/backpack.webp
+  en: "Red Fjällräven Kånken backpack"
+  pl: "Czerwony plecak Fjällräven Kånken"
+  credit:
+    author: "Matti Blume"
+    source: "https://commons.wikimedia.org/wiki/File:Fjallraven%2C_OutDoor_2018%2C_Friedrichshafen_%281X7A0438%29.jpg"
+    license: "CC BY-SA 4.0"
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0"

@@ -27,19 +27,19 @@ const storefront = document.querySelector('#storefront');
 const panel = document.querySelector('#shop-panel');
 const notice = document.querySelector('#notice');
 const lookById = new Map(looks.map((look) => [look.id, look]));
+const lookStorageKey = 'fake-shop.storefront';
 const defaultShipping = Object.entries(checkout.shippingFees).reduce((cheapest, option) => option[1] < cheapest[1] ? option : cheapest)[0];
 const params = new URLSearchParams(location.search);
 const preferredLanguage = navigator.language.toLowerCase().split('-')[0];
 const requestedLanguage = params.get('lang');
 
 function lookForSession() {
-  const key = 'fake-shop.storefront';
   const requested = lookById.get(params.get('look'));
   try {
-    const saved = lookById.get(sessionStorage.getItem(key));
+    const saved = lookById.get(sessionStorage.getItem(lookStorageKey));
     if (saved) return saved;
     const selected = requested ?? looks[Math.floor(Math.random() * looks.length)];
-    sessionStorage.setItem(key, selected.id);
+    sessionStorage.setItem(lookStorageKey, selected.id);
     return selected;
   } catch {
     return requested ?? lookById.get(store.defaultLook);
@@ -102,9 +102,9 @@ function updateCatalog() {
   });
 }
 
-function updatePreferences() {
+function updatePreferences(includeLook = false) {
   const url = new URL(location.href);
-  if (url.searchParams.has('look')) url.searchParams.set('look', state.look.id);
+  if (includeLook || url.searchParams.has('look')) url.searchParams.set('look', state.look.id);
   url.searchParams.set('lang', state.lang);
   history.replaceState(null, '', url);
   clearNotice();
@@ -116,6 +116,22 @@ function setLanguage(lang) {
   state.lang = lang;
   updatePreferences();
   document.querySelector(`.language-control [data-value="${CSS.escape(lang)}"]`).focus({ preventScroll: true });
+}
+
+function setLook(id) {
+  const look = lookById.get(id);
+  if (!look || look === state.look) return;
+  state.look = look;
+  state.filter = 'all';
+  state.deals = false;
+  state.merchantViewed = false;
+  try {
+    sessionStorage.setItem(lookStorageKey, look.id);
+  } catch {
+    // The URL also keeps the explicitly selected look when storage is disabled.
+  }
+  updatePreferences(true);
+  document.querySelector('#look-select').focus({ preventScroll: true });
 }
 
 function updateBag() {
@@ -184,7 +200,7 @@ function renderPanel(detail) {
       draft: state.checkout, items: cartItems(), subtotal: subtotal(),
       shopName: state.look.name, t, lang: state.lang, money,
     }),
-    merchant: () => merchantView(state.look.name, t, isViewingPaymentMerchant()),
+    merchant: () => merchantView(state.look, t, money, isViewingPaymentMerchant()),
     reveal: () => revealView(detail, t, state.lang, money),
     guide: () => guideView(t),
   };
@@ -398,6 +414,10 @@ app.addEventListener('click', (event) => {
   if (control instanceof HTMLAnchorElement && (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)) return;
   event.preventDefault();
   actions[control.dataset.action](control.dataset.value);
+});
+
+storefront.addEventListener('change', (event) => {
+  if (event.target.id === 'look-select') setLook(event.target.value);
 });
 
 panel.addEventListener('input', (event) => {

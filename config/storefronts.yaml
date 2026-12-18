@@ -3,6 +3,11 @@
   wordmark: dropdistrict.
   layout: district
   mark: bolt
+  merchant:
+    operator: Drop District Retail
+    street: ul. Pasażowa 14
+    locality: 00-000 Warszawa
+    email: biuro@drop-district.example
   featured: [headphones, sneakers, smartphone, console]
   hero:
     image: district-hero
@@ -21,9 +26,14 @@
   wordmark: PIXEL SUPPLY
   layout: pixel
   mark: chip
+  merchant:
+    operator: Pixel Supply Direct
+    street: ul. Modułowa 8
+    locality: 00-000 Wrocław
+    email: biuro@pixel-supply.example
   featured: [smartphone, watch, console, headphones]
   hero:
-    image: smartphone
+    image: smartphone-illustration
     en:
       label: Stock clearance
       title: [Upgrade., Pay less.]
@@ -39,9 +49,14 @@
   wordmark: SOLE / RUSH
   layout: sole
   mark: arrowUpRight
+  merchant:
+    operator: Sole Rush Studio
+    street: ul. Wystawowa 22
+    locality: 00-000 Poznań
+    email: biuro@sole-rush.example
   featured: [sneakers, backpack, jacket, watch]
   hero:
-    image: sneakers
+    image: sneakers-illustration
     en:
       label: Limited sizes
       title: [Fresh kicks., Fast drop.]
@@ -57,9 +72,14 @@
   wordmark: Studio Still
   layout: studio
   mark: aperture
+  merchant:
+    operator: Studio Still Fotografia
+    street: ul. Kliszy 9
+    locality: 00-000 Kraków
+    email: biuro@studio-still.example
   featured: [camera, headphones, earbuds, backpack]
   hero:
-    image: camera
+    image: camera-illustration
     en:
       label: Weekend sale
       title: [Make it, a moment.]
@@ -75,9 +95,14 @@
   wordmark: VOLT AUDIO
   layout: volt
   mark: sound
+  merchant:
+    operator: Volt Audio Handel
+    street: ul. Rezonansowa 17
+    locality: 00-000 Gdańsk
+    email: biuro@volt-audio.example
   featured: [earbuds, headphones, watch, smartphone]
   hero:
-    image: earbuds
+    image: earbuds-illustration
     en:
       label: One-day audio sale
       title: [Turn it up., Spend less.]
@@ -93,27 +118,37 @@
   wordmark: Petal & Co.
   layout: petal
   mark: flower
+  merchant:
+    operator: Petal Beauty Retail
+    street: ul. Płatkowa 11
+    locality: 00-000 Łódź
+    email: biuro@petal-and-co.example
   featured: [skincare, camera, earbuds, espresso]
   hero:
-    image: skincare
+    image: skincare-illustration
     en:
       label: Beauty drop
       title: [A little, everyday glow.]
-      description: A three-step skincare routine at a limited bundle price.
+      description: Everyday skincare essentials in a limited sale.
       action: Shop beauty
     pl:
       label: Promocja na kosmetyki
       title: [Odrobina blasku, na co dzień.]
-      description: Trzy kroki codziennej pielęgnacji w zestawie dostępnym przez krótki czas.
+      description: Kosmetyki do codziennej pielęgnacji w krótkiej wyprzedaży.
       action: Zobacz kosmetyki
 - id: arcade
   name: Arcade Relay
   wordmark: ARCADE RELAY
   layout: arcade
   mark: controller
+  merchant:
+    operator: Arcade Relay Distribution
+    street: ul. Pikselowa 5
+    locality: 00-000 Katowice
+    email: biuro@arcade-relay.example
   featured: [console, headphones, smartphone, earbuds]
   hero:
-    image: console
+    image: console-illustration
     en:
       label: Limited power-up sale
       title: [Play more., Pay less.]
@@ -129,9 +164,14 @@
   wordmark: SUMMIT GOODS
   layout: summit
   mark: mountain
+  merchant:
+    operator: Summit Goods Outdoor
+    street: ul. Graniowa 23
+    locality: 00-000 Bielsko-Biała
+    email: biuro@summit-goods.example
   featured: [jacket, backpack, watch, sneakers]
   hero:
-    image: jacket
+    image: jacket-illustration
     en:
       label: End-of-season sale
       title: [Go further., Pack lighter.]
@@ -147,9 +187,14 @@
   wordmark: Sunday Home
   layout: sunday
   mark: cup
+  merchant:
+    operator: Sunday Home Wyposażenie
+    street: ul. Filiżankowa 6
+    locality: 00-000 Lublin
+    email: biuro@sunday-home.example
   featured: [espresso, vacuum, skincare, camera]
   hero:
-    image: espresso
+    image: espresso-illustration
     en:
       label: Home edit on sale
       title: [Better mornings, begin at home.]
@@ -165,9 +210,14 @@
   wordmark: good finds!
   layout: market
   mark: spark
+  merchant:
+    operator: Good Finds Handel
+    street: ul. Zaułek Handlowy 10
+    locality: 00-000 Szczecin
+    email: biuro@good-finds.example
   featured: [backpack, vacuum, watch, sneakers]
   hero:
-    image: backpack
+    image: backpack-illustration
     en:
       label: Today’s top deals
       title: [Good finds., Gone fast.]

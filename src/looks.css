@@ -59,7 +59,7 @@
   --card-radius: 6px;
   --button-radius: 4px;
 }
-[data-look='sole'] .shop-delivery .icon, [data-look='sole'] .notice .icon { color: #ffb38f; }
+[data-look='sole'] .simulation-label .icon, [data-look='sole'] .notice .icon { color: #ffb38f; }
 [data-look='sole'] .brand { letter-spacing: .005em; font-weight: 900; }
 [data-look='sole'] .hero { grid-template-columns: .89fr 1.11fr; }
 [data-look='sole'] .hero-art { clip-path: polygon(12% 0, 100% 0, 100% 100%, 0 100%); }
@@ -93,7 +93,7 @@
   --card-radius: 6px;
   --button-radius: 6px;
 }
-[data-look='studio'] .shop-delivery .icon, [data-look='studio'] .notice .icon { color: #c5e7cc; }
+[data-look='studio'] .simulation-label .icon, [data-look='studio'] .notice .icon { color: #c5e7cc; }
 [data-look='studio'] .brand, [data-look='studio'] .catalog h2 { letter-spacing: -.053em; font-weight: 620; }
 [data-look='studio'] .hero { border: 1px solid var(--line); grid-template-columns: 1fr 1fr; }
 [data-look='studio'] .hero-copy { display: grid; justify-items: center; padding-inline: 32px; text-align: center; }
@@ -166,7 +166,7 @@
   --card-radius: 18px;
   --button-radius: 100px;
 }
-[data-look='petal'] .shop-delivery .icon, [data-look='petal'] .notice .icon { color: #f2b9d5; }
+[data-look='petal'] .simulation-label .icon, [data-look='petal'] .notice .icon { color: #f2b9d5; }
 [data-look='petal'] .brand-mark { border-radius: 50%; }
 [data-look='petal'] .brand, [data-look='petal'] .catalog h2 { letter-spacing: -.052em; font-weight: 610; }
 [data-look='petal'] .hero { grid-template-columns: .95fr 1.05fr; }
@@ -273,7 +273,7 @@
   --card-radius: 4px;
   --button-radius: 5px;
 }
-[data-look='sunday'] .shop-delivery .icon, [data-look='sunday'] .notice .icon { color: #f0cdb0; }
+[data-look='sunday'] .simulation-label .icon, [data-look='sunday'] .notice .icon { color: #f0cdb0; }
 [data-look='sunday'] .brand, [data-look='sunday'] .catalog h2 { font-weight: 590; letter-spacing: -.052em; }
 [data-look='sunday'] .hero { grid-template-columns: .98fr 1.02fr; border: 1px solid #ddc9b3; }
 [data-look='sunday'] .hero-art { margin: 22px 22px 22px 0; border: 1px solid #ad866c; }
@@ -310,7 +310,7 @@
   --card-radius: 16px;
   --button-radius: 8px;
 }
-[data-look='market'] .shop-delivery .icon, [data-look='market'] .notice .icon { color: #ffdf71; }
+[data-look='market'] .simulation-label .icon, [data-look='market'] .notice .icon { color: #ffdf71; }
 [data-look='market'] .hero { grid-template-columns: 1fr 1fr; border: 2px solid #292c5c; box-shadow: 4px 5px 0 #292c5c; }
 [data-look='market'] .hero-art { border-left: 2px solid #292c5c; }
 [data-look='market'] .hero-label { color: #262a63; background: #fff8d7; border: 1px solid #424581; }

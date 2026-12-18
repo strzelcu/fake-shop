@@ -1,4 +1,4 @@
-import { categories, checkout, images, products, store } from './config.js';
+import { categories, checkout, images, looks, products, store } from './config.js';
 import { icon } from './icons.js';
 
 const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
@@ -29,15 +29,22 @@ function bagTrigger(t, count, floating = false) {
 export function storefrontView({ t, lang, look, count, filter, deals, visibleProducts }, money) {
   const hero = look.hero[lang];
   const maxDiscount = Math.max(...products.map(discount));
-  const deliveryFee = Math.min(...Object.values(checkout.shippingFees));
   return `
     <a class="skip-link" href="#products">${escape(t.skip)}</a>
     <div class="utility-bar">
       <div class="shell utility-inner">
-        <span class="shop-delivery">${icon('truck')}${escape(interpolate(t.deliveryFrom, { amount: money(deliveryFee) }))}</span>
-        <div class="language-control" role="group" aria-label="${escape(t.language)}">
-          <button type="button" data-action="language" data-value="en" lang="en" aria-label="English" aria-pressed="${lang === 'en'}">EN</button>
-          <button type="button" data-action="language" data-value="pl" lang="pl" aria-label="Polski" aria-pressed="${lang === 'pl'}">PL</button>
+        <span class="simulation-label">${icon('shield')}${escape(t.simulationLabel)}</span>
+        <div class="utility-controls">
+          <label class="look-control" for="look-select">
+            <span>${escape(t.lookLabel)}</span>
+            <select id="look-select" aria-label="${escape(t.lookLabel)}">
+              ${looks.map(({ id, name }) => `<option value="${escape(id)}" ${id === look.id ? 'selected' : ''}>${escape(name)}</option>`).join('')}
+            </select>
+          </label>
+          <div class="language-control" role="group" aria-label="${escape(t.language)}">
+            <button type="button" data-action="language" data-value="en" lang="en" aria-label="English" aria-pressed="${lang === 'en'}">EN</button>
+            <button type="button" data-action="language" data-value="pl" lang="pl" aria-label="Polski" aria-pressed="${lang === 'pl'}">PL</button>
+          </div>
         </div>
       </div>
     </div>
@@ -70,7 +77,10 @@ export function storefrontView({ t, lang, look, count, filter, deals, visiblePro
       </section>
       <section id="products" class="catalog" tabindex="-1" aria-labelledby="catalog-title">
         <div class="catalog-top">
-          <h2 id="catalog-title">${escape(deals ? t.dealsHeading : t.catalog)}</h2>
+          <div>
+            <h2 id="catalog-title">${escape(deals ? t.dealsHeading : t.catalog)}</h2>
+            <p class="catalog-note">${escape(t.samplePrices)}</p>
+          </div>
           <div id="filters" class="filters" role="group" aria-label="${escape(t.filterLabel)}">
             ${filtersView(t, lang, filter)}
           </div>
@@ -131,12 +141,14 @@ export function panelHeading(title, t, dismissible = true) {
 
 export function productView(product, t, lang, money) {
   const { name, description } = product[lang];
+  const { credit } = images[product.image];
   return `<div class="panel-body product-detail">
     ${panelHeading(name, t)}
     <div class="detail-photo">${imageFor(product.image, lang, 'eager')}<span class="discount">−${discount(product)}%</span></div>
     <p>${escape(description)}</p>
     ${priceView(product, t, money)}
     <button type="button" class="primary full" data-action="add-detail" data-value="${escape(product.id)}">${icon('bag')}${escape(t.addDetails)}</button>
+    ${credit ? `<p class="photo-credit">${escape(t.photoCredit)} <a href="${escape(credit.source)}" target="_blank" rel="noopener noreferrer">${escape(credit.author)}</a> · <a href="${escape(credit.licenseUrl)}" target="_blank" rel="noopener noreferrer">${escape(credit.license)}</a></p>` : ''}
   </div>`;
 }
 
@@ -170,13 +182,20 @@ export function cartView(items, subtotal, t, lang, money) {
   return `<div class="panel-body">${panelHeading(t.cartTitle, t)}${contents}</div>`;
 }
 
-export function merchantView(shopName, t, returnToPayment) {
+export function merchantView({ name, merchant }, t, money, returnToPayment) {
   const info = t.storeInfo;
+  const shipping = Object.entries(checkout.shippingFees).map(([id, fee]) => {
+    const option = t.checkoutFlow.shipping[id];
+    return `<li><strong>${escape(option.name)} · ${escape(money(fee))}</strong><span>${escape(option.description)}</span></li>`;
+  }).join('');
   return `<div class="panel-body">
     ${panelHeading(info.title, t)}
+    <p class="merchant-note">${escape(info.fictional)}</p>
     <dl class="merchant-details">
-      <div><dt>${escape(t.checkoutFlow.merchant)}</dt><dd>${escape(shopName)}</dd></div>
-      <div><dt>${escape(info.support)}</dt><dd>${escape(info.email)}</dd></div>
+      <div><dt>${escape(t.checkoutFlow.merchant)}</dt><dd>${escape(name)}<span>${escape(merchant.operator)}</span></dd></div>
+      <div><dt>${escape(info.office)}</dt><dd>${escape(merchant.street)}<span>${escape(merchant.locality)}, ${escape(info.country)}</span></dd></div>
+      <div><dt>${escape(info.support)}</dt><dd>${escape(merchant.email)}<span>${escape(info.hours)}</span></dd></div>
+      <div><dt>${escape(t.checkoutFlow.shippingHeading)}</dt><dd><ul class="merchant-shipping">${shipping}</ul></dd></div>
       <div><dt>${escape(info.returns)}</dt><dd>${escape(info.returnsPolicy)}</dd></div>
     </dl>
     ${returnToPayment ? `<button type="button" class="text-button" data-action="close">${icon('arrowLeft')}${escape(info.back)}</button>` : ''}
@@ -197,7 +216,9 @@ export function revealView({ product, amount, look, method, merchantViewed }, t,
       product: product[lang].name, price: money(product.price), original: money(product.compareAt), discount: discount(product),
     }),
     urgency: interpolate(t.revealEvidence.urgency, { promotion: look.hero[lang].label }),
-    seller: merchantViewed ? t.revealEvidence.sellerOpened : t.revealEvidence.sellerSkipped,
+    seller: merchantViewed ? interpolate(t.revealEvidence.sellerOpened, {
+      operator: look.merchant.operator, email: look.merchant.email,
+    }) : t.revealEvidence.sellerSkipped,
   };
   return `<div class="reveal-body">
     ${dismiss(t)}

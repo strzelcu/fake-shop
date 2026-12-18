@@ -1,18 +1,22 @@
 locale: pl-PL
-pageDescription: Kupuj popularne produkty i odkrywaj najnowsze oferty.
+pageDescription: Polski i angielski symulator oszustw zakupowych z ćwiczebną płatnością.
 skip: Przejdź do produktów
-deliveryFrom: 'Dostawa od {amount}'
-aiLesson: Wygląd sklepu, zdjęcia produktów i teksty ofert powstały z pomocą AI w kilka minut. Przed zapłatą sprawdź, kto stoi za sklepem.
+simulationLabel: Symulacja zakupów
+lookLabel: Wygląd sklepu
+aiLesson: Pierwszą wersję sklepu wygenerowano z pomocą AI w kilka minut. Przed zapłatą sprawdź, kto stoi za sklepem.
 language: Język
 shop: Sklep
 deals: Okazje
 storeInfo:
   contact: Kontakt
   title: Dane sklepu
+  fictional: Przykładowe dane sprzedawcy w symulacji.
+  office: Adres biura
+  country: Polska
   support: Obsługa zamówień
-  email: pomoc@example.test
+  hours: Poniedziałek–piątek, 9.00–17.00
   returns: Zwroty
-  returnsPolicy: Informację o zwrocie otrzymasz wraz z potwierdzeniem zamówienia.
+  returnsPolicy: Do 14 dni od odbioru przesyłki. Zgłoszenie zwrotu zawiera numer zamówienia.
   back: Wróć do płatności
 navigation: Nawigacja główna
 search: Szukaj
@@ -23,6 +27,8 @@ heroUpTo: Aż do
 heroOff: rabatu
 catalog: Popularne produkty
 dealsHeading: Najlepsze okazje
+samplePrices: Ceny i promocje są przykładowe.
+photoCredit: Zdjęcie (kadrowanie i zmiana rozmiaru)
 all: Wszystkie
 filterLabel: Kategorie produktów
 noProducts: W tej kategorii nie ma produktów.
@@ -126,8 +132,8 @@ revealHeading: Co można było sprawdzić przed zapłatą?
 revealEvidence:
   price: 'Sklep oferował „{product}” za {price} zamiast deklarowanych {original} (−{discount}%). Przed zakupem porównaj cenę w znanych sklepach.'
   urgency: 'Hasło „{promotion}” zachęcało do pośpiechu. Sprawdź cenę i sprzedawcę także w trakcie promocji.'
-  sellerOpened: 'W otwartych danych sklepu widniała tylko nazwa handlowa i adres pomocy. Przed zatwierdzeniem płatności sprawdź nazwę rejestrową firmy i niezależne opinie.'
-  sellerSkipped: 'Przed zatwierdzeniem można było kliknąć nazwę sprzedawcy i sprawdzić dane sklepu. Warto wtedy poszukać nazwy rejestrowej firmy i niezależnych opinii.'
+  sellerOpened: 'W danych sklepu widniała nazwa „{operator}” i adres {email}. Przy prawdziwych zakupach porównaj nazwę i adres firmy z publicznym rejestrem, a domenę sklepu sprawdź niezależnie.'
+  sellerSkipped: 'Przed zatwierdzeniem można było kliknąć nazwę sprzedawcy i sprawdzić dane sklepu. Przy prawdziwych zakupach porównaj je z publicznym rejestrem firm i poszukaj niezależnych opinii.'
 returnToShop: Wróć do sklepu
 learnMore: Przeczytaj poradnik
 guideTitle: Jak rozpoznać fałszywy sklep
@@ -140,8 +146,8 @@ signs:
     title: Presja na szybki zakup
     text: Błyskawiczna wyprzedaż i komunikaty typu „ostatnia szansa” mogą skłonić Cię do zapłaty, zanim sprawdzisz sprzedawcę.
   seller:
-    title: Brak wiarygodnych danych sprzedawcy
-    text: Przed zapłatą sprawdź nazwę firmy, dane kontaktowe, zasady zwrotów i niezależne opinie.
+    title: Tożsamość sprzedawcy
+    text: Przed zapłatą porównaj nazwę i adres firmy z publicznym rejestrem oraz poszukaj niezależnych opinii.
 recoveryTitle: Podejrzewasz oszustwo po zapłacie?
 recovery: Jak najszybciej skontaktuj się z bankiem lub dostawcą płatności. Zachowaj potwierdzenia, wiadomości i zrzuty ekranu, a następnie zgłoś sprawę odpowiednim służbom.
 removeLabel: Usuń

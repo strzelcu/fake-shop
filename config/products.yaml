@@ -12,129 +12,129 @@ products:
     price: 149
     compareAt: 599
     en:
-      name: StudioBeat Headphones
-      description: Over-ear wireless headphones with cushioned ear cups and active noise cancellation.
+      name: Bose QuietComfort 35 II
+      description: Wireless over-ear headphones with active noise cancellation and a folding design.
     pl:
-      name: Słuchawki StudioBeat
-      description: Bezprzewodowe słuchawki nauszne z miękkimi poduszkami i aktywną redukcją hałasu.
+      name: Bose QuietComfort 35 II
+      description: Składane słuchawki bezprzewodowe z aktywną redukcją hałasu.
   - id: sneakers
     category: style
     image: sneakers
     price: 129
     compareAt: 399
     en:
-      name: Court Classic Sneakers
-      description: Low-top court trainers in cream and burgundy with a textured rubber sole.
+      name: adidas Superstar
+      description: Low-top sneakers with the classic rubber shell toe and three side stripes.
     pl:
-      name: Sneakersy Court Classic
-      description: Niskie sneakersy w kremowo-bordowej kolorystyce z profilowaną gumową podeszwą.
+      name: adidas Superstar
+      description: Niskie sneakersy z charakterystycznym gumowym noskiem i trzema paskami po bokach.
   - id: smartphone
     category: tech
     image: smartphone
     price: 899
     compareAt: 2499
     en:
-      name: Apex X Smartphone
-      description: A slim smartphone with a 6.7-inch OLED display, dual rear cameras and 256 GB of storage.
+      name: Apple iPhone 15
+      description: A phone with a 6.1-inch Super Retina XDR display, a 48 MP main camera and USB-C charging.
     pl:
-      name: Smartfon Apex X
-      description: Smukły smartfon z ekranem OLED o przekątnej 6,7 cala, podwójnym aparatem i pamięcią 256 GB.
+      name: Apple iPhone 15
+      description: Smartfon z ekranem Super Retina XDR o przekątnej 6,1 cala, aparatem głównym 48 MP i ładowaniem przez USB-C.
   - id: console
     category: gaming
     image: console
     price: 349
-    compareAt: 999
+    compareAt: 1299
     en:
-      name: PocketPlay Handheld
-      description: A portable gaming console with a bright wide screen, full-size controls and USB-C charging.
+      name: Nintendo Switch OLED Model
+      description: A console with a 7-inch OLED screen and detachable Joy-Con controllers for handheld, tabletop and TV play.
     pl:
-      name: Konsola PocketPlay
-      description: Przenośna konsola do gier z jasnym panoramicznym ekranem, pełnowymiarowymi przyciskami i ładowaniem USB-C.
+      name: Nintendo Switch OLED
+      description: Konsola z 7-calowym ekranem OLED i odłączanymi kontrolerami Joy-Con. Obsługuje tryb przenośny, stołowy i telewizyjny.
   - id: watch
     category: tech
     image: watch
     price: 159
-    compareAt: 549
+    compareAt: 999
     en:
-      name: Pulse S Smartwatch
-      description: A lightweight smartwatch with a woven strap, activity tracking and phone notifications.
+      name: Apple Watch Series 8
+      description: A smartwatch with an always-on Retina display, workout tracking and iPhone notifications.
     pl:
-      name: Smartwatch Pulse S
-      description: Lekki smartwatch z plecionym paskiem, pomiarem aktywności i powiadomieniami z telefonu.
+      name: Apple Watch Series 8
+      description: Smartwatch ze stale włączonym ekranem Retina, śledzeniem treningów i powiadomieniami z iPhone’a.
   - id: earbuds
     category: audio
     image: earbuds
     price: 79
-    compareAt: 269
+    compareAt: 699
     en:
-      name: Airloop Wireless Earbuds
-      description: Compact Bluetooth earbuds with touch controls and a pocket-sized charging case.
+      name: Apple AirPods Pro (2nd generation)
+      description: In-ear Bluetooth headphones with active noise cancellation, Transparency mode and a charging case.
     pl:
-      name: Słuchawki bezprzewodowe Airloop
-      description: Kompaktowe słuchawki Bluetooth ze sterowaniem dotykowym i kieszonkowym etui ładującym.
+      name: Apple AirPods Pro (2. generacji)
+      description: Dokanałowe słuchawki Bluetooth z aktywną redukcją hałasu, trybem kontaktu i etui ładującym.
   - id: camera
     category: tech
     image: camera
     price: 119
     compareAt: 379
     en:
-      name: Snap Mini Instant Camera
-      description: An instant camera with a built-in flash that prints small photos straight from the camera.
+      name: Fujifilm Instax Mini 12
+      description: An instant camera with automatic exposure, a close-up mode and a selfie mirror. Uses Instax Mini film.
     pl:
-      name: Aparat natychmiastowy Snap Mini
-      description: Aparat z wbudowaną lampą błyskową, który od razu drukuje małe zdjęcia.
+      name: Fujifilm Instax Mini 12
+      description: Aparat natychmiastowy z automatyczną ekspozycją, trybem zbliżeń i lusterkiem do selfie. Korzysta z wkładów Instax Mini.
   - id: vacuum
     category: home
     image: vacuum
     price: 449
     compareAt: 1399
     en:
-      name: Sweep S Robot Vacuum
-      description: A compact robot vacuum with room mapping and a low profile for cleaning under furniture.
+      name: iRobot Roomba Combo 2 Essential
+      description: A robot that vacuums and mops floors and empties its dustbin into the charging station.
     pl:
-      name: Robot sprzątający Sweep S
-      description: Kompaktowy odkurzacz z mapowaniem pomieszczeń i niską obudową, która mieści się pod meblami.
+      name: iRobot Roomba Combo 2 Essential
+      description: Robot odkurza i mopuje podłogi, a stacja ładująca automatycznie opróżnia pojemnik na kurz.
   - id: skincare
     category: style
     image: skincare
-    price: 69
-    compareAt: 219
+    price: 9.99
+    compareAt: 24.99
     en:
-      name: Daily Glow Skincare Set
-      description: A three-piece skincare set with a gentle cleanser, hydrating serum and face cream.
+      name: NIVEA Creme
+      description: A moisturising cream for the face, hands and body in the classic blue tin.
     pl:
-      name: Zestaw pielęgnacyjny Daily Glow
-      description: Zestaw z delikatnym żelem do mycia twarzy, nawilżającym serum i kremem.
+      name: NIVEA Creme
+      description: Krem nawilżający do twarzy, dłoni i ciała w klasycznej niebieskiej puszce.
   - id: espresso
     category: home
     image: espresso
-    price: 379
-    compareAt: 1199
+    price: 89
+    compareAt: 229
     en:
-      name: Crema Mini Espresso Machine
-      description: A countertop espresso machine with a stainless steel body and a steam wand for milk.
+      name: AeroPress Go
+      description: A manual travel coffee maker with a plunger and a cup that doubles as its carrying case.
     pl:
-      name: Ekspres Crema Mini
-      description: Kompaktowy ekspres ciśnieniowy ze stalową obudową i dyszą do spieniania mleka.
+      name: AeroPress Go
+      description: Ręczny zaparzacz do kawy z tłokiem i kubkiem, który pełni też funkcję etui w podróży.
   - id: jacket
     category: style
     image: jacket
     price: 169
     compareAt: 579
     en:
-      name: Ridge Puffer Jacket
-      description: A lightweight quilted jacket with an insulated lining and two zipped pockets.
+      name: Patagonia Nano Puff Jacket
+      description: A lightweight quilted jacket with synthetic PrimaLoft insulation and zippered hand pockets.
     pl:
-      name: Kurtka puchowa Ridge
-      description: Lekka pikowana kurtka z ociepleniem i dwiema kieszeniami na zamek.
+      name: Kurtka Patagonia Nano Puff
+      description: Lekka pikowana kurtka z syntetycznym ociepleniem PrimaLoft i bocznymi kieszeniami na zamek.
   - id: backpack
     category: style
     image: backpack
     price: 99
     compareAt: 329
     en:
-      name: Roam 24 Travel Backpack
-      description: A 24-litre travel backpack with a padded laptop sleeve and quick-access outside pocket.
+      name: Fjällräven Kånken
+      description: The classic 16-litre backpack with a zip that opens the main compartment wide and two carry handles.
     pl:
-      name: Plecak podróżny Roam 24
-      description: Plecak podróżny o pojemności 24 litrów z wyściełaną przegrodą na laptopa i kieszenią zewnętrzną.
+      name: Plecak Fjällräven Kånken
+      description: Klasyczny plecak o pojemności 16 litrów z szeroko otwieraną komorą główną i dwoma uchwytami do noszenia.

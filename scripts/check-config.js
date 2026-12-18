@@ -80,6 +80,12 @@ try {
     check(/^images\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_.-]+\.(?:webp|avif|png|jpe?g)$/i.test(image.src), `${id} must use a local path in public/images`);
     check(existsSync(new URL(`public/${image.src}`, root)), `${id} references a missing image: ${image.src}`);
     for (const lang of languages) text(image[lang], `images.${id}.${lang}`);
+    if (image.credit) {
+      for (const key of ['author', 'license']) text(image.credit[key], `images.${id}.credit.${key}`);
+      for (const key of ['source', 'licenseUrl']) {
+        check(/^https:\/\//.test(image.credit[key]), `images.${id}.credit.${key} needs an HTTPS link`);
+      }
+    }
   }
 
   for (const [id, category] of Object.entries(categories)) {
@@ -97,10 +103,12 @@ try {
     }
   }
 
-  for (const { id, name, wordmark, layout, mark, featured, hero } of looks) {
+  for (const { id, name, wordmark, layout, mark, merchant, featured, hero } of looks) {
     text(name, `${id}.name`);
     text(wordmark, `${id}.wordmark`);
     text(mark, `${id}.mark`);
+    for (const key of ['operator', 'street', 'locality']) text(merchant?.[key], `${id}.merchant.${key}`);
+    check(/^[\w.+-]+@[a-z\d][a-z\d-]*\.example$/i.test(merchant?.email), `${id}.merchant.email must use a reserved .example domain`);
     check(slug.test(layout) && styles.includes(`[data-look='${layout}']`), `${id} references an unknown layout`);
     check(Array.isArray(featured) && featured.length > 0 && new Set(featured).size === featured.length && featured.every((product) => productIds.has(product)), `${id} needs a list of distinct existing featured products`);
     check(Object.hasOwn(images, hero?.image), `${id} references an unknown hero image`);
