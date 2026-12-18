@@ -26,6 +26,9 @@
   --radius: 16px;
   --card-radius: 14px;
   --button-radius: 9px;
+  --floating-cart-size: 56px;
+  --floating-cart-right: max(18px, calc(env(safe-area-inset-right, 0px) + 8px));
+  --floating-cart-bottom: max(18px, calc(env(safe-area-inset-bottom, 0px) + 8px));
   background: var(--paper);
   color: var(--ink);
   font-family: var(--body-font);
@@ -182,6 +185,33 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
   color: var(--mark-text);
   font-size: .71rem;
   font-variant-numeric: tabular-nums;
+}
+.floating-cart {
+  position: fixed;
+  z-index: 3;
+  inset-inline-end: var(--floating-cart-right);
+  inset-block-end: var(--floating-cart-bottom);
+  display: grid;
+  width: var(--floating-cart-size);
+  height: var(--floating-cart-size);
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--bar);
+  color: var(--bar-text);
+  box-shadow: 0 6px 21px #1b172544;
+}
+.floating-cart:hover { border-color: var(--focus); filter: brightness(1.13); }
+.floating-cart .icon { width: 25px; height: 25px; }
+.floating-cart .bag-count {
+  position: absolute;
+  inset-block-start: -4px;
+  inset-inline-end: -4px;
+  min-width: 24px;
+  min-height: 24px;
+  border: 2px solid var(--paper);
+  font-weight: 800;
 }
 
 .main-content { padding-top: 21px; }
@@ -350,7 +380,7 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
 
 .text-button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 0; background: transparent; color: inherit; padding: 4px; font-size: .89rem; font-weight: 800; }
 .text-button:hover { text-decoration: underline; text-underline-offset: 3px; }
-.site-footer { margin-top: 34px; border-top: 1px solid var(--line); }
+.site-footer { margin-top: 34px; padding-block-end: calc(var(--floating-cart-size) + var(--floating-cart-bottom)); border-top: 1px solid var(--line); }
 .footer-inner { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; min-height: 78px; color: var(--muted); font-size: .83rem; }
 .footer-inner .brand { font-size: 1.29rem; }
 .footer-inner .brand-mark { width: 30px; height: 30px; border-radius: 7px; }
@@ -465,13 +495,13 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
 .notice {
   position: fixed;
   z-index: 4;
-  right: 22px;
-  bottom: 20px;
+  inset-inline-end: var(--floating-cart-right);
+  inset-block-end: calc(var(--floating-cart-bottom) + var(--floating-cart-size) + 10px);
   display: flex;
   align-items: center;
   gap: 8px;
   width: max-content;
-  max-width: calc(100% - 44px);
+  max-width: calc(100% - var(--floating-cart-right) - 16px);
   padding: 11px 16px;
   border-radius: var(--button-radius);
   background: var(--bar);

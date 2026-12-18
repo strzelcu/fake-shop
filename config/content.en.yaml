@@ -18,6 +18,7 @@ navigation: Main navigation
 search: Search
 bag: Bag
 bagLabel: 'Shopping bag ({count})'
+bagShortcutLabel: 'Open shopping bag ({count})'
 heroUpTo: Up to
 heroOff: off
 catalog: Popular picks

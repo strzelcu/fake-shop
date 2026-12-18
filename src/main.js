@@ -120,9 +120,10 @@ function setLanguage(lang) {
 
 function updateBag() {
   const count = cartCount();
-  const bag = document.querySelector('.bag-trigger');
-  bag.setAttribute('aria-label', interpolate(strings().bagLabel, { count }));
-  bag.querySelector('.bag-count').textContent = count;
+  storefront.querySelectorAll('[data-cart-label]').forEach((bag) => {
+    bag.setAttribute('aria-label', interpolate(bag.dataset.cartLabel, { count }));
+    bag.querySelector('.bag-count').textContent = count;
+  });
 }
 
 function clearNotice() {

@@ -19,6 +19,13 @@ function brand(look) {
   </a>`;
 }
 
+function bagTrigger(t, count, floating = false) {
+  const label = floating ? t.bagShortcutLabel : t.bagLabel;
+  return `<button type="button" class="${floating ? 'floating-cart' : 'bag-trigger'}" data-action="cart" data-cart-label="${escape(label)}" aria-label="${escape(interpolate(label, { count }))}" aria-haspopup="dialog" aria-controls="shop-panel">
+    ${icon('bag')}${floating ? '' : `<span class="bag-label">${escape(t.bag)}</span>`}<span class="bag-count" aria-hidden="true">${count}</span>
+  </button>`;
+}
+
 export function storefrontView({ t, lang, look, count, filter, deals, visibleProducts }, money) {
   const hero = look.hero[lang];
   const maxDiscount = Math.max(...products.map(discount));
@@ -44,9 +51,7 @@ export function storefrontView({ t, lang, look, count, filter, deals, visiblePro
         </nav>
         <div class="shop-tools">
           <button type="button" class="icon-button search-trigger" data-action="search" aria-label="${escape(t.search)}" title="${escape(t.search)}">${icon('search')}</button>
-          <button type="button" class="bag-trigger" data-action="cart" aria-label="${escape(interpolate(t.bagLabel, { count }))}">
-            ${icon('bag')}<span class="bag-label">${escape(t.bag)}</span><span class="bag-count" aria-hidden="true">${count}</span>
-          </button>
+          ${bagTrigger(t, count)}
         </div>
       </div>
     </header>
@@ -77,7 +82,8 @@ export function storefrontView({ t, lang, look, count, filter, deals, visiblePro
     </main>
     <footer class="site-footer">
       <div class="shell footer-inner">${brand(look)}<button type="button" class="text-button" data-action="merchant">${escape(t.storeInfo.title)}</button></div>
-    </footer>`;
+    </footer>
+    ${bagTrigger(t, count, true)}`;
 }
 
 function filtersView(t, lang, selected) {

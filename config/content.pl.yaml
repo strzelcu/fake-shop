@@ -18,6 +18,7 @@ navigation: Nawigacja główna
 search: Szukaj
 bag: Koszyk
 bagLabel: 'Koszyk ({count})'
+bagShortcutLabel: 'Otwórz koszyk ({count})'
 heroUpTo: Aż do
 heroOff: rabatu
 catalog: Popularne produkty
